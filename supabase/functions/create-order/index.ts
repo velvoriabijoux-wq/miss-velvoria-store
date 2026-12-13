@@ -43,7 +43,13 @@ Deno.serve(async (req) => {
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  // Supabase injects project secret keys into Edge Functions. Prefer the current key format;
+  // retain the legacy variable as a fallback for projects that still expose it.
+  let serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const secretKeysRaw = Deno.env.get("SUPABASE_SECRET_KEYS");
+  if (secretKeysRaw) {
+    try { serviceKey = JSON.parse(secretKeysRaw).default ?? serviceKey; } catch { /* use legacy key if present */ }
+  }
   if (!supabaseUrl || !serviceKey) return json({ error: "Order service is not configured." }, 503);
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
