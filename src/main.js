@@ -63,7 +63,7 @@ function render() {
     <footer class="site-footer">
       <img class="footer-logo" src="/images/velvoria-emblem.webp" alt="VELVORIA">
       <p class="footer-name">MISS VELVORIA MAISON DE JOAILLERIE</p>
-      <p class="copyright">© 2026 MISS VELVORIA</p>
+      <p class="copyright">© 2026 MISS VELVORIA <span aria-hidden="true">•</span> Music: <a href="https://amclassical.com/creativecommons.shtml" target="_blank" rel="noopener noreferrer">A-M Classical</a></p>
     </footer>
     <dialog class="product-dialog" id="product-dialog">
       <button class="dialog-close" id="dialog-close" type="button" aria-label="Fermer">×</button>
