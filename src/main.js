@@ -50,7 +50,7 @@ function render() {
           </div>
         </div>
         <div class="hero-copy">
-          <p class="eyebrow">MISS VELVORIA — MAISON DE JOAILLERIE</p>
+          
           <h1 id="hero-title">L'ÉLÉGANCE EN SILENCE</h1>
           <p class="hero-description">Des accessoires élégants, sélectionnés pour leur qualité et leur finition.</p>
           <a class="discover-button" href="#collection">DÉCOUVRIR</a>
@@ -58,7 +58,6 @@ function render() {
       </section>
 
       <section class="signature" id="collection" aria-labelledby="collection-title">
-        <p class="eyebrow">MISS VELVORIA</p>
         <h2 id="collection-title">COLLECTION SIGNATURE</h2>
         <p class="section-subtitle">Nos créations les plus appréciées.</p>
         <div class="product-grid" id="product-grid">
