@@ -69,3 +69,5 @@ footer{margin-top:76px;background:#302329;color:#eee5d9;padding:48px clamp(20px,
 .footbrand-logo{width:min(290px,70vw);height:72px;overflow:hidden}
 .footbrand-logo img{display:block;width:100%;height:100%;object-fit:contain}
 @media(max-width:760px){.brand-logo{width:min(210px,48vw);height:62px}.footbrand-logo{height:64px}}
+
+.brand-fallback{font:20px "Playfair Display",serif;letter-spacing:.16em;color:var(--wine);text-align:center}.brand-fallback small{display:block;font:9px "DM Sans",sans-serif;letter-spacing:.28em;color:var(--gold)}.footbrand-fallback{font:20px "Playfair Display",serif;letter-spacing:.14em;color:#eee5d9}
