@@ -61,3 +61,11 @@ footer{margin-top:76px;background:#302329;color:#eee5d9;padding:48px clamp(20px,
 [dir=rtl] .admin-page,[dir=rtl] .checkout-form{text-align:right}
 [dir=rtl] .drawer{right:auto;left:0}
 @media(max-width:520px){.drawer{padding:20px}.cart-line{align-items:flex-start;flex-direction:column}.admin-page>h1{font-size:30px}.order-heading{display:block}}
+
+
+/* Official MISS VELVORIA logo asset */
+.brand-logo{display:flex;align-items:center;justify-content:center;width:min(310px,34vw);height:76px;overflow:hidden}
+.brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.footbrand-logo{width:min(290px,70vw);height:72px;overflow:hidden}
+.footbrand-logo img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:760px){.brand-logo{width:min(210px,48vw);height:62px}.footbrand-logo{height:64px}}
