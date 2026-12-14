@@ -11,7 +11,7 @@ Set these build environment variables in the hosting provider:
 Never use a Supabase service-role key in VITE_ variables or browser code.
 
 ## 3. Telegram order alerts
-Deploy the Edge Function `notify-new-order` and configure these Supabase function secrets:
+Deploy the Edge Function `notify-new-order` (the included `supabase/config.toml` requires a valid Supabase JWT) and configure these Supabase function secrets:
 - `TELEGRAM_BOT_TOKEN` — the existing bot token (keep private)
 - `TELEGRAM_CHAT_ID` — the private chat ID for the store owner
 
