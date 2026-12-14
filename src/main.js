@@ -1,36 +1,166 @@
 import { createClient } from "@supabase/supabase-js";
-const U=import.meta.env.VITE_SUPABASE_URL,K=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,db=U&&K?createClient(U,K):null;
-const logo="/file_0000000015e881f48d090b91f173038d.png";\n// Piano recording: Beethoven, Fur Elise. Free MP3 from A-M Classical; attribution: https://amclassical.com/ (CC BY).
-const tr={
-fr:{delivery:"Livraison 69 Wilayas • Livraison gratuite dès 10 000 DZD.",hero:"L’ÉLÉGANCE EN SILENCE",sub:"Des accessoires élégants, sélectionnés pour leur qualité et leur finition.",shop:"Découvrir la collection",collection:"Collection Signature",search:"Rechercher…",all:"Tout voir",empty:"La collection se prépare",emptySub:"Les pièces apparaîtront ici après leur ajout.",add:"Ajouter au panier",sold:"Indisponible",price:"Prix à confirmer",cart:"Panier",fav:"Favoris",checkout:"Finaliser la commande",name:"Nom complet",phone:"Téléphone",wilaya:"Wilaya",commune:"Commune",address:"Adresse",note:"Note (facultative)",confirm:"Confirmer · Paiement à la livraison",total:"Total",remove:"Supprimer",emptyCart:"Votre panier est vide.",sent:"Commande reçue. Nous vous contacterons.",admin:"Administration",login:"Connexion",email:"E-mail",password:"Mot de passe",new:"Ajouter un produit",nameAr:"Nom arabe",nameFr:"Nom français",nameEn:"Nom anglais",descAr:"Description arabe",descFr:"Description française",descEn:"Description anglaise",amount:"Prix (DZD)",stock:"Stock",category:"Catégorie",photo:"Photo originale",active:"Visible en boutique",save:"Enregistrer",saved:"Enregistré.",noProducts:"Aucun produit enregistré.",photoRule:"Uniquement vos photos originales. Aucun visuel de remplacement.",story:"Notre univers",contact:"Contact",rights:"© 2026 MISS VELVORIA.",noPrice:"Prix non défini"},
-ar:{delivery:"Livraison 69 Wilayas • Livraison gratuite dès 10 000 DZD.",hero:"L’ÉLÉGANCE EN SILENCE",sub:"Des accessoires élégants, sélectionnés pour leur qualité et leur finition.",shop:"Découvrir la collection",collection:"Collection Signature",search:"ابحثي عن قطعة…",all:"عرض الكل",empty:"نحضّر للتشكيلة",emptySub:"ستظهر القطع هنا بعد إضافتها.",add:"أضيفي إلى الحقيبة",sold:"غير متوفر",price:"السعر غير محدد",cart:"الحقيبة",fav:"المفضلة",checkout:"إتمام الطلب",name:"الاسم واللقب",phone:"رقم الهاتف",wilaya:"الولاية",commune:"البلدية",address:"العنوان",note:"ملاحظة",confirm:"تأكيد الطلب · الدفع عند الاستلام",total:"المجموع",remove:"حذف",emptyCart:"حقيبتك فارغة.",sent:"استقبلنا طلبك. سنتصل بك للتأكيد.",admin:"الإدارة",login:"دخول",email:"البريد الإلكتروني",password:"كلمة المرور",new:"إضافة منتج",nameAr:"اسم المنتج بالعربية",nameFr:"الاسم بالفرنسية",nameEn:"الاسم بالإنجليزية",descAr:"الوصف بالعربية",descFr:"الوصف بالفرنسية",descEn:"الوصف بالإنجليزية",amount:"السعر (دج)",stock:"المخزون",category:"الفئة",photo:"صورة المنتج الأصلية",active:"إظهار في المتجر",save:"حفظ",saved:"تم الحفظ.",noProducts:"لا توجد منتجات مسجلة.",photoRule:"صورك الأصلية فقط دون صور بديلة.",story:"عالمنا",contact:"تواصلي معنا",rights:"© 2026 MISS VELVORIA.",noPrice:"السعر غير محدد"},
-en:{delivery:"Livraison 69 Wilayas • Livraison gratuite dès 10 000 DZD.",hero:"L’ÉLÉGANCE EN SILENCE",sub:"Des accessoires élégants, sélectionnés pour leur qualité et leur finition.",shop:"Découvrir la collection",collection:"Collection Signature",search:"Search pieces…",all:"View all",empty:"The collection is being prepared",emptySub:"Pieces appear here once added by the store.",add:"Add to bag",sold:"Unavailable",price:"Price to be confirmed",cart:"Bag",fav:"Favorites",checkout:"Complete your order",name:"Full name",phone:"Phone number",wilaya:"Wilaya",commune:"Commune",address:"Address",note:"Note",confirm:"Confirm · Cash on delivery",total:"Total",remove:"Remove",emptyCart:"Your bag is empty.",sent:"Order received. We will contact you.",admin:"Admin",login:"Sign in",email:"Email",password:"Password",new:"Add a product",nameAr:"Product name (Arabic)",nameFr:"Product name (French)",nameEn:"Product name (English)",descAr:"Description (Arabic)",descFr:"Description (French)",descEn:"Description (English)",amount:"Price (DZD)",stock:"Stock",category:"Category",photo:"Original product photo",active:"Visible in store",save:"Save",saved:"Saved.",noProducts:"No products recorded.",photoRule:"Your original photos only. No substitute visuals.",story:"Our world",contact:"Contact",rights:"© 2026 MISS VELVORIA.",noPrice:"Price not set"}
-};
-const W=["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Bejaia","Biskra","Bechar","Blida","Bouira","Tamanrasset","Tebessa","Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel","Setif","Saida","Skikda","Sidi Bel Abbes","Annaba","Guelma","Constantine","Medea","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arreridj","Boumerdes","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Ain Defla","Naama","Ain Temouchent","Ghardaia","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Beni Abbes","In Salah","In Guezzam","Touggourt","Djanet","El M'Ghair","El Meniaa","Aflou","Barika","Ksar Chellala","Messaad","Ain Oussera","Bousaada","El Abiodh Sidi Cheikh","El Kantara","Bir El Ater","Ksar El Boukhari"];
-let lang=localStorage.getItem("mv-lang")||"fr",products=[],cart=JSON.parse(localStorage.getItem("mv-cart")||"[]"),favorites=new Set(JSON.parse(localStorage.getItem("mv-favs")||"[]")),filter="all",search="";
-const t=()=>tr[lang],app=document.querySelector("#app"),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),nm=p=>p["name_"+lang]||p.name_fr||p.name_ar||p.name_en||"",ds=p=>p["description_"+lang]||p.description_fr||p.description_ar||p.description_en||"",money=n=>new Intl.NumberFormat(lang==="ar"?"ar-DZ":"fr-DZ").format(n)+" DA";
-async function load(){if(!db){products=[];render();return}const r=await db.from("products").select("*").eq("is_active",true).order("sort_order").order("created_at",{ascending:false});products=r.error?[]:r.data||[];render()}
-function visible(){return products.filter(p=>(filter==="all"||p.category_label===filter)&&((nm(p)+" "+ds(p)).toLowerCase().includes(search.toLowerCase())))}
-function card(p){return '<article class="product signature-product"><div class="photo">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(nm(p))+'">':'')+'</div><h3>'+esc(nm(p))+'</h3></article>'}
-function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";const cats=[...new Set(products.map(p=>p.category_label).filter(Boolean))];app.innerHTML='<div class="topline"><span>'+t().delivery+'</span><button id="music" class="music-button" type="button">♫ Now Playing Classical</button><select id="lang"><option value="fr" '+(lang==="fr"?"selected":"")+'>FR</option><option value="ar" '+(lang==="ar"?"selected":"")+'>AR</option><option value="en" '+(lang==="en"?"selected":"")+'>EN</option></select></div><header><a class="brand"><img src="'+logo+'" alt="MISS VELVORIA"></a><nav><a href="#collection">'+t().collection+'</a><a href="#story">'+t().story+'</a><a href="#contact">'+t().contact+'</a></nav><div><button id="fav">♡ '+t().fav+' ('+favorites.size+')</button> <button id="bag">'+t().cart+' ('+cart.length+')</button></div></header><main><section class="hero"><div><h1>'+t().hero+'</h1><p>'+t().sub+'</p></div></section><section id="collection" class="section"><small>MISS VELVORIA</small><h2>Collection Signature</h2><div id="grid" class="grid">'+(products.slice(0,4).length?products.slice(0,4).map(card).join(""):'<div class="empty"><span>V.</span><h3>'+t().empty+'</h3><p>'+t().emptySub+'</p></div>')+'</div></section><section id="story" class="story"><small>MISS VELVORIA</small><h2>'+t().story+'</h2><p>Dream • Wear • Shine</p></section><section id="contact" class="contact"><h2>'+t().contact+'</h2><p>MISS VELVORIA</p></section></main><footer><img src="'+logo+'" alt="MISS VELVORIA"><span>© 2026 MISS VELVORIA.</span><button id="admin">'+t().admin+'</button></footer><nav class="mobile"><a href="#collection">Collection Signature</a><button id="m-fav">♡ '+favorites.size+'</button><button id="m-bag">'+t().cart+' ('+cart.length+')</button></nav><div id="shade" hidden></div><aside id="drawer" hidden><h2>'+t().cart+' <button id="close">×</button></h2><div id="cart-content"></div></aside><dialog id="admin-dialog"></dialog><audio id="background-music" preload="none" loop><source src="https://amclassical.com/mp3/amclassical_beethoven_fur_elise.mp3" type="audio/mpeg"></audio><a class="music-credit" href="https://amclassical.com/" target="_blank" rel="noopener">A-M Classical</a>';
-document.querySelector("#music").onclick=async()=>{const b=document.querySelector("#music"),audio=document.querySelector("#background-music");if(audio.paused){try{await audio.play();b.textContent="♫ Now Playing Classical";b.setAttribute("aria-label","Music by A-M Classical");}catch(e){b.textContent="♫ Music unavailable";}}else{audio.pause();b.textContent="♫ Classical paused";}};
-document.querySelector("#lang").onchange=e=>{lang=e.target.value;localStorage.setItem("mv-lang",lang);render()};
-document.querySelector("#fav").onclick=()=>{filter="all";search="";refresh(products.filter(p=>favorites.has(p.id)).slice(0,4))};
-document.querySelector("#bag").onclick=openCart;
-document.querySelector("#m-fav").onclick=()=>document.querySelector("#fav").click();
-document.querySelector("#m-bag").onclick=openCart;
-document.querySelector("#close").onclick=closeCart;
-document.querySelector("#shade").onclick=closeCart;
-document.querySelector("#admin").onclick=openAdmin;
+
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const db = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+const featured = [
+  { name: "Parure Royale", key: "parure-royale" },
+  { name: "Boucles Velours", key: "boucles-velours" },
+  { name: "Bracelet Doré", key: "bracelet-dore" },
+  { name: "Bague Couronne", key: "bague-couronne" },
+];
+
+const app = document.querySelector("#app");
+let products = [];
+let musicPlaying = false;
+
+function productFor(item) {
+  return products.find((p) =>
+    [p.name_fr, p.name_en, p.name_ar, p.slug].some((v) =>
+      String(v || "").toLocaleLowerCase().includes(item.name.toLocaleLowerCase()) ||
+      String(v || "").toLocaleLowerCase().includes(item.key)
+    )
+  );
 }
-function refresh(list){const g=document.querySelector("#grid"),a=(list||products).slice(0,4);g.innerHTML=a.length?a.map(card).join(""):'<div class="empty"><h3>'+t().empty+'</h3><p>'+t().emptySub+'</p></div>'}
-function fav(id){favorites.has(id)?favorites.delete(id):favorites.add(id);localStorage.setItem("mv-favs",JSON.stringify([...favorites]));render()}
-function add(id){const p=products.find(x=>x.id===id);if(!p||!p.price_dzd||p.stock_quantity<1)return;const i=cart.find(x=>x.id===id);if(i)i.quantity=Math.min(p.stock_quantity,i.quantity+1);else cart.push({id,quantity:1});localStorage.setItem("mv-cart",JSON.stringify(cart));render();openCart()}
-function openCart(){document.querySelector("#drawer").hidden=false;document.querySelector("#shade").hidden=false;cartRender()}
-function closeCart(){document.querySelector("#drawer").hidden=true;document.querySelector("#shade").hidden=true}
-function cartRender(){const box=document.querySelector("#cart-content"),total=cart.reduce((s,i)=>s+(products.find(p=>p.id===i.id)?.price_dzd||0)*i.quantity,0);if(!cart.length){box.innerHTML='<p>'+t().emptyCart+'</p>';return}box.innerHTML=cart.map(i=>{const p=products.find(x=>x.id===i.id);return p?'<div class="cartline">'+(p.image_url?'<img src="'+esc(p.image_url)+'">':'')+'<div><b>'+esc(nm(p))+'</b><p>'+money(p.price_dzd)+'</p><button data-minus="'+i.id+'">−</button> '+i.quantity+' <button data-plus="'+i.id+'">+</button> <button data-remove="'+i.id+'">'+t().remove+'</button></div></div>':''}).join("")+'<h3>'+t().total+': '+money(total)+'</h3><form id="checkout"><h3>'+t().checkout+'</h3><input name="customer_name" placeholder="'+t().name+'" required minlength="2"><input name="phone" placeholder="'+t().phone+'" required minlength="7"><select name="wilaya_code" required><option value="">'+t().wilaya+'</option>'+W.map((w,i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+w+'</option>').join("")+'</select><input name="commune" placeholder="'+t().commune+'" required><textarea name="address" placeholder="'+t().address+'" required></textarea><textarea name="customer_note" placeholder="'+t().note+'"></textarea><button class="primary">'+t().confirm+'</button><p id="order-msg"></p></form>';box.querySelectorAll("[data-minus],[data-plus],[data-remove]").forEach(b=>b.onclick=()=>{const i=cart.find(x=>x.id===(b.dataset.minus||b.dataset.plus||b.dataset.remove));if(b.dataset.remove)cart=cart.filter(x=>x!==i);else i.quantity=Math.max(0,Math.min(products.find(p=>p.id===i.id).stock_quantity,i.quantity+(b.dataset.plus?1:-1)));cart=cart.filter(x=>x.quantity>0);localStorage.setItem("mv-cart",JSON.stringify(cart));cartRender()});box.querySelector("#checkout").onsubmit=order}
-async function order(e){e.preventDefault();const f=new FormData(e.currentTarget),code=Number(f.get("wilaya_code")),payload={p_customer_name:f.get("customer_name"),p_phone:f.get("phone"),p_wilaya_code:code,p_wilaya_name:W[code-1],p_commune:f.get("commune"),p_address:f.get("address"),p_customer_note:f.get("customer_note")||"",p_items:cart.map(i=>({product_id:i.id,quantity:i.quantity}))},btn=e.currentTarget.querySelector("button");btn.disabled=true;const r=await db.rpc("place_store_order",payload);document.querySelector("#order-msg").textContent=r.error?r.error.message:t().sent;if(!r.error){cart=[];localStorage.removeItem("mv-cart");await load();openCart()}else btn.disabled=false}
-async function openAdmin(){if(!db)return;const d=document.querySelector("#admin-dialog");d.innerHTML='<button id="x">×</button><h2>'+t().admin+'</h2><div id="admin-content"></div>';d.showModal();d.querySelector("#x").onclick=()=>d.close();const c=d.querySelector("#admin-content"),s=await db.auth.getSession(),user=s.data.session?.user;if(!user){c.innerHTML='<form id="login"><input name="email" type="email" placeholder="'+t().email+'" required><input name="password" type="password" placeholder="'+t().password+'" required><button class="primary">'+t().login+'</button><p id="err"></p></form>';c.querySelector("form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget),r=await db.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});if(r.error)c.querySelector("#err").textContent=r.error.message;else{d.close();openAdmin()}};return}const a=await db.from("admin_profiles").select("user_id").eq("user_id",user.id).maybeSingle();if(!a.data){await db.auth.signOut();c.textContent="No admin permission";return}c.innerHTML='<button id="products-tab">'+t().new+'</button><button id="orders-tab">Orders</button><button id="logout">Logout</button><div id="panel"></div>';c.querySelector("#logout").onclick=()=>db.auth.signOut();c.querySelector("#products-tab").onclick=adminProducts;c.querySelector("#orders-tab").onclick=adminOrders;adminProducts()}
-async function adminProducts(){const p=document.querySelector("#panel");p.innerHTML='<form id="product-form"><h3>'+t().new+'</h3><input name="name_ar" placeholder="'+t().nameAr+'" required><input name="name_fr" placeholder="'+t().nameFr+'"><input name="name_en" placeholder="'+t().nameEn+'"><textarea name="description_ar" placeholder="'+t().descAr+'"></textarea><textarea name="description_fr" placeholder="'+t().descFr+'"></textarea><textarea name="description_en" placeholder="'+t().descEn+'"></textarea><input name="price_dzd" type="number" min="0" placeholder="'+t().amount+'" required><input name="stock_quantity" type="number" min="0" placeholder="'+t().stock+'" required><input name="category_label" placeholder="'+t().category+'"><label>'+t().photo+'<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><p>'+t().photoRule+'</p><label><input name="is_active" type="checkbox"> '+t().active+'</label><button class="primary">'+t().save+'</button><p id="saved"></p></form><div id="list"></div>';const all=await db.from("products").select("*").order("created_at",{ascending:false});p.querySelector("#list").innerHTML=(all.data||[]).map(x=>'<p>'+esc(x.name_fr||x.name_ar||x.name_en||"—")+' · '+(x.price_dzd!=null?money(x.price_dzd):t().noPrice)+'</p>').join("")||t().noProducts;p.querySelector("form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget),file=f.get("photo");let image_url=null;if(file&&file.size){const path=crypto.randomUUID()+"."+file.name.split(".").pop().toLowerCase(),u=await db.storage.from("velvoria-products").upload(path,file,{contentType:file.type});if(u.error){p.querySelector("#saved").textContent=u.error.message;return}image_url=db.storage.from("velvoria-products").getPublicUrl(path).data.publicUrl}const row={name_ar:f.get("name_ar"),name_fr:f.get("name_fr")||null,name_en:f.get("name_en")||null,description_ar:f.get("description_ar")||"",description_fr:f.get("description_fr")||"",description_en:f.get("description_en")||"",price_dzd:Number(f.get("price_dzd")),stock_quantity:Number(f.get("stock_quantity")),category_label:f.get("category_label")||null,image_url,is_active:f.get("is_active")==="on"};const r=await db.from("products").insert(row);p.querySelector("#saved").textContent=r.error?r.error.message:t().saved;if(!r.error){e.currentTarget.reset();adminProducts();load()}}}
-async function adminOrders(){const p=document.querySelector("#panel"),r=await db.from("orders").select("*,order_items(*)").order("created_at",{ascending:false}).limit(100);p.innerHTML=r.error?r.error.message:(r.data||[]).map(o=>'<article><b>#'+o.order_number+' · '+esc(o.customer_name)+'</b><p>'+esc(o.phone)+' · '+esc(o.wilaya_name)+' · '+esc(o.commune)+' · '+esc(o.address)+'</p><b>'+money(o.total_dzd)+'</b><p>'+o.order_items.map(i=>esc(i.product_name_snapshot)+' × '+i.quantity).join(" · ")+'</p></article>').join("")||t().noProducts}
-render();load();
+
+function render() {
+  app.innerHTML = `
+    <div class="topbar">
+      <p>Livraison 69 Wilayas <span aria-hidden="true">•</span> Livraison gratuite dès 10 000 DZD</p>
+    </div>
+
+    <header class="site-header">
+      <button class="music-button" id="music-toggle" type="button" aria-pressed="false">
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <span id="music-label">Now Playing Classical</span>
+      </button>
+      <a class="brand-lockup" href="/" aria-label="MISS VELVORIA Maison de Joaillerie">
+        <span class="brand-crown" aria-hidden="true">♕</span>
+        <span class="brand-name">VELVORIA</span>
+        <span class="brand-subtitle">MISS VELVORIA <i></i> MAISON DE JOAILLERIE</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-photo-wrap">
+          <div class="hero-photo" id="hero-photo" role="img" aria-label="Parure sur soie champagne">
+            <span class="photo-fallback" id="hero-fallback" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">MISS VELVORIA — MAISON DE JOAILLERIE</p>
+          <h1 id="hero-title">L'ÉLÉGANCE EN SILENCE</h1>
+          <p class="hero-description">Des accessoires élégants, sélectionnés pour leur qualité et leur finition.</p>
+          <a class="discover-button" href="#collection">DÉCOUVRIR</a>
+        </div>
+      </section>
+
+      <section class="signature" id="collection" aria-labelledby="collection-title">
+        <p class="eyebrow">MISS VELVORIA</p>
+        <h2 id="collection-title">COLLECTION SIGNATURE</h2>
+        <p class="section-subtitle">Nos créations les plus appréciées.</p>
+        <div class="product-grid" id="product-grid">
+          ${featured.map((item, index) => {
+            const p = productFor(item);
+            const image = p?.image_url || "";
+            return `
+              <button class="product-card" type="button" data-product="${index}" aria-label="Voir ${item.name}">
+                <span class="product-image">${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(item.name)}" loading="lazy">` : '<span class="product-image-fallback" aria-hidden="true"></span>'}</span>
+                <span class="product-name">${item.name}</span>
+              </button>`;
+          }).join("")}
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-emblem" aria-hidden="true">
+        <span>♕</span><b>VELVORIA</b>
+      </div>
+      <p class="footer-name">MISS VELVORIA MAISON DE JOAILLERIE</p>
+      <p class="copyright">© 2026 MISS VELVORIA</p>
+    </footer>
+
+    <dialog class="product-dialog" id="product-dialog">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Fermer">×</button>
+      <div id="product-detail"></div>
+    </dialog>
+    <audio id="classical-audio" preload="none" loop>
+      <source src="https://amclassical.com/mp3/amclassical_beethoven_fur_elise.mp3" type="audio/mpeg">
+    </audio>
+  `;
+
+  document.querySelector("#music-toggle").addEventListener("click", toggleMusic);
+  document.querySelector("#dialog-close").addEventListener("click", () => document.querySelector("#product-dialog").close());
+  document.querySelectorAll(".product-card").forEach((card) => {
+    card.addEventListener("click", () => showProduct(Number(card.dataset.product)));
+  });
+  const firstWithImage = products.find((p) => p.image_url);
+  if (firstWithImage?.image_url) {
+    const hero = document.querySelector("#hero-photo");
+    hero.style.backgroundImage = `url("${String(firstWithImage.image_url).replaceAll('"', '%22')}")`;
+    hero.classList.add("has-image");
+    document.querySelector("#hero-fallback").hidden = true;
+  }
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+async function toggleMusic() {
+  const audio = document.querySelector("#classical-audio");
+  const button = document.querySelector("#music-toggle");
+  const label = document.querySelector("#music-label");
+  if (!musicPlaying) {
+    try {
+      await audio.play();
+      musicPlaying = true;
+      button.setAttribute("aria-pressed", "true");
+      label.textContent = "Now Playing Classical";
+      button.classList.add("is-playing");
+    } catch {
+      label.textContent = "Music unavailable";
+    }
+  } else {
+    audio.pause();
+    musicPlaying = false;
+    button.setAttribute("aria-pressed", "false");
+    label.textContent = "Now Playing Classical";
+    button.classList.remove("is-playing");
+  }
+}
+
+function showProduct(index) {
+  const item = featured[index];
+  const product = productFor(item);
+  const dialog = document.querySelector("#product-dialog");
+  const detail = document.querySelector("#product-detail");
+  const price = product?.price_dzd;
+  detail.innerHTML = `
+    <p class="eyebrow">COLLECTION SIGNATURE</p>
+    <h2>${item.name}</h2>
+    ${product?.image_url ? `<img class="detail-image" src="${escapeHtml(product.image_url)}" alt="${escapeHtml(item.name)}">` : ""}
+    ${price != null ? `<p class="detail-price">${new Intl.NumberFormat("fr-DZ").format(price)} DZD</p>` : ""}
+  `;
+  dialog.showModal();
+}
+
+async function loadProducts() {
+  if (!db) return;
+  const { data, error } = await db
+    .from("products")
+    .select("id,slug,name_ar,name_fr,name_en,price_dzd,image_url,is_active")
+    .eq("is_active", true);
+  if (!error && data) {
+    products = data;
+    render();
+  }
+}
+
+render();
+loadProducts();
