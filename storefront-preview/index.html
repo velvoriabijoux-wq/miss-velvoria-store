@@ -9,33 +9,39 @@
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<div class="announcement"><span>Livraison 69 Wilayas</span><span>•</span><span>Livraison gratuite dès 10 000 DZD</span></div>
-<header class="site-header reference-header">
+<div class="announcement" data-i18n="deliveryLine">توصيل إلى 69 ولاية · أناقة في كل تفصيل</div>
+<header class="site-header restored-header">
  <button class="mobile-menu" id="mobileMenu" aria-label="Menu">☰</button>
- <nav class="main-nav"><a href="#home" data-i18n="home">Accueil</a><a href="#collection" data-i18n="shop">Collection</a><a href="#story" data-i18n="ourStory">Notre maison</a></nav>
- <a class="brand" href="#home" aria-label="MISS VELVORIA"><img class="brand-emblem" data-brand-logo alt="MISS VELVORIA"><span class="brand-wordmark">MISS VELVORIA</span></a>
- <div class="header-actions"><select id="language" aria-label="Language"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select><button class="search-toggle" id="searchToggle" aria-label="Search">⌕</button><button class="bag-button" id="openCart" aria-label="Cart">♧ <span id="cartCount">0</span></button></div>
+ <nav class="main-nav"><a href="#home" data-i18n="home">الرئيسية</a><a href="#collection" data-i18n="shop">المجموعة</a><a href="#story" data-i18n="ourStory">حكاية العلامة</a></nav>
+ <a class="brand" href="#home" aria-label="MISS VELVORIA"><img class="brand-emblem" data-brand-logo alt="MISS VELVORIA"><span class="brand-wordmark">VELVORIA</span></a>
+ <div class="header-actions"><select id="language" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><button class="search-toggle" id="searchToggle" aria-label="Search">⌕</button><button class="bag-button" id="openCart" aria-label="Cart">♧ <span id="cartCount">0</span></button></div>
 </header>
 <div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="ابحثي عن قطعة..." aria-label="Search products"><button id="closeSearch">×</button></div>
-<main id="home" class="reference-store">
- <section class="editorial-section" id="story">
-  <div class="editorial-image"><img id="editorialImage" src="https://www.swadheera.com/assets/hero-jewellery-gzrtRsu2.jpg" alt="Parure raffinée aux pierres grenat"></div>
-  <div class="editorial-copy">
-   <p class="eyebrow">MAISON DE JOAILLERIE · ALGÉRIE</p>
-   <h1>L’ÉLÉGANCE EN SILENCE</h1>
-   <p>Une parure unique, pensée pour l’intemporel. L’or est travaillé à la main, serti de cristaux et de perles, dans la tradition des maisons de haute joaillerie.</p>
-   <a class="editorial-link" href="#collection">DÉCOUVRIR <span>↗</span></a>
+<main id="home">
+ <section class="hero" id="story">
+  <img class="hero-image" id="heroImage" src="https://www.swadheera.com/assets/hero-jewellery-gzrtRsu2.jpg" alt="مجوهرات MISS VELVORIA">
+  <div class="hero-overlay"></div><div class="hero-frame"></div>
+  <div class="hero-content">
+   <p class="eyebrow" data-i18n="heroEyebrow">دار المجوهرات · الجزائر</p>
+   <h1 data-i18n="heroTitle">الأناقة تسكن<br>أدقّ التفاصيل</h1>
+   <p class="hero-subtitle" data-i18n="heroText">قطع مختارة بعناية، لتكون كل إطلالة توقيعاً خاصاً بكِ.</p>
+   <a class="gold-button" href="#collection"><span data-i18n="discover">اكتشفي المجموعة</span><b>↗</b></a>
   </div>
+  <div class="hero-side-note">MISS VELVORIA <span>✦</span> MAISON DE JOAILLERIE</div>
  </section>
- <section class="collection-section reference-collection" id="collection">
-  <div class="section-heading"><h2>COLLECTION SIGNATURE</h2><span class="heading-ornament">✦</span></div>
-  <div class="collection-tools"><div class="filter-tabs" id="filterTabs"><button class="filter active" data-filter="all">Toute la collection</button></div><span class="results-count" id="resultsCount"></span></div>
-  <div class="product-grid" id="products"><div class="loading-products" data-i18n="loading">Chargement de la collection…</div></div>
+ <section class="trust-strip">
+  <div><span>✧</span><p data-i18n="trustQuality">اختيارات منتقاة</p></div><i></i>
+  <div><span>♧</span><p data-i18n="trustOrder">طلب سهل وآمن</p></div><i></i>
+  <div><span>◇</span><p data-i18n="trustDelivery">توصيل عبر الجزائر</p></div><i></i>
+  <div><span>✦</span><p data-i18n="trustGift">تغليف أنيق</p></div>
  </section>
- <section class="reference-story"><div><p class="eyebrow">MISS VELVORIA · ALGÉRIE</p><h2>Des détails qui font la différence.</h2><p>Une sélection délicate, une élégance intemporelle et un soin particulier apporté à chaque commande.</p></div><a class="editorial-link" href="#collection">DÉCOUVRIR LA COLLECTION <span>↗</span></a></section>
+ <section class="collection-section" id="collection">
+  <div class="section-heading"><p class="eyebrow" data-i18n="qualityLine">اختيارات بعناية</p><h2 data-i18n="collectionTitle">قطع تستحق أن تُختار</h2><span class="heading-ornament">✦</span><p class="section-intro" data-i18n="collectionText">اختاري القطعة التي تشبهكِ، واتركي للتفاصيل أن تتحدث.</p></div>
+  <div class="collection-tools"><div class="filter-tabs" id="filterTabs"><button class="filter active" data-filter="all" data-i18n="all">الكل</button></div><span class="results-count" id="resultsCount"></span></div>
+  <div class="product-grid" id="products"><div class="loading-products" data-i18n="loading">جارٍ تحميل المجموعة...</div></div>
+ </section>
 </main>
-<footer class="footer reference-footer"><div class="footer-main"><div class="footer-brand"><span class="brand-wordmark">MISS VELVORIA</span><span class="brand-submark">MAISON DE JOAILLERIE</span></div><div><a href="#collection">COLLECTION</a><a href="#story">MAISON</a><a id="instagramLink" href="https://instagram.com/miss.velvoria" target="_blank" rel="noopener">INSTAGRAM ↗</a></div><div><span>CONTACT · SOIN · CONFIDENTIALITÉ</span><span>LIVRAISON 69 WILAYAS</span></div></div><div class="footer-bottom"><span>© 2026 MISS VELVORIA — TOUS DROITS RÉSERVÉS</span></div></footer>
-<div hidden><img id="heroImage" alt=""><img id="storyImage" alt=""></div>
+<footer class="footer"><div class="footer-main"><div class="footer-brand"><img class="brand-emblem--footer" data-brand-logo alt=""><span class="brand-wordmark">MISS VELVORIA</span><span class="brand-submark">MAISON DE JOAILLERIE</span></div><div><h3 data-i18n="explore">اكتشفي</h3><a href="#collection" data-i18n="shop">المجموعة</a><a href="#story" data-i18n="ourStory">حكاية العلامة</a></div><div><h3 data-i18n="service">خدمة الزبائن</h3><a id="instagramLink" href="https://instagram.com/miss.velvoria" target="_blank" rel="noopener">INSTAGRAM ↗</a><span>Livraison 69 Wilayas</span></div></div><div class="footer-bottom"><span>© 2026 MISS VELVORIA — TOUS DROITS RÉSERVÉS</span><span>MAISON DE JOAILLERIE</span></div></footer>
 <div class="drawer-backdrop" id="backdrop"></div>
 <aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2 data-i18n="yourBag">سلة المشتريات</h2></div><button id="closeCart" class="close-button">×</button></div><div id="cartItems" class="cart-items"></div><div class="drawer-bottom"><div class="total-row"><span data-i18n="subtotal">المجموع</span><strong id="cartTotal">0 دج</strong></div><button class="checkout-button" id="checkoutButton" disabled data-i18n="checkout">إتمام الطلب</button><p data-i18n="deliveryNote">يتم تأكيد مصاريف التوصيل عند الطلب.</p></div></aside>
 <dialog class="product-modal" id="productModal"><button class="modal-close" id="closeProduct">×</button><div id="productModalContent"></div></dialog>
