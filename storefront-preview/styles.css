@@ -23,3 +23,13 @@
 .product-category{letter-spacing:.22em}
 [dir=rtl] .brand{direction:ltr}
 @media(max-width:620px){.brand{min-width:0}.brand-emblem{width:36px;height:36px}.brand-wordmark{font-size:15px;letter-spacing:.1em}.brand-submark{font-size:6px;letter-spacing:.16em}.brand-emblem--footer{width:55px;height:55px}.category-grid--signature{grid-template-columns:1fr 1fr}.category-grid--signature .category-card{aspect-ratio:.9}.hero{height:560px;min-height:0}.hero-content{left:7%;right:7%}.hero h1{font-size:42px}}
+
+:root{--heading-font:'Playfair Display',Georgia,serif;--body-font:'DM Sans',sans-serif}
+body,button,input,select,textarea{font-family:var(--body-font),sans-serif}
+.hero h1,.section-heading h2,.story-copy h2,.delivery-banner h2,.product-name,.brand-wordmark,.drawer-head h2,.quick-copy h2,.checkout-content h2{font-family:var(--heading-font),'Amiri',serif}
+.brand-emblem{width:72px;height:72px;object-fit:contain;display:block;filter:none}
+.brand-emblem--footer{width:78px;height:78px}
+.appearance-form{grid-template-columns:1fr 1fr}
+.appearance-form input[type=file]{font-size:10px;padding:8px;background:#fffdfa}
+.appearance-form select{min-height:38px}
+@media(max-width:560px){.brand-emblem{width:58px;height:58px}.brand-emblem--footer{width:64px;height:64px}}
