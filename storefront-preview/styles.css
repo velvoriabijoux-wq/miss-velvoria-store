@@ -224,3 +224,20 @@ body,button,input,select,textarea{font-family:var(--body-font),sans-serif}
 .order-total{padding:12px 0;border-top:1px solid #d7c6ad;text-align:center;color:#641b2b;font-weight:700}
 .order-submit{width:100%;border:0;border-radius:24px;padding:13px;background:#641b2b;color:white;font-size:13px;cursor:pointer}
 @media(max-width:480px){.order-card{padding:22px 17px}.order-card>h2{font-size:24px}}
+
+/* MISS VELVORIA — editorial beige hero refinement */
+.signature-page{background:#f3eadc}
+.signature-page .signature-hero{background:#f3eadc;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:5%;align-items:center;padding:42px 6% 48px}
+.signature-page .signature-hero-image{height:clamp(460px,57vw,720px);min-height:0;aspect-ratio:auto;border-radius:3px;overflow:hidden;background:#e8dac8;box-shadow:0 18px 48px rgba(69,45,30,.12)}
+.signature-page .signature-hero-image img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.88)}
+.signature-page .signature-hero-copy{padding:30px 4% 30px 0;max-width:560px}
+.signature-page .signature-hero-copy .eyebrow{color:#9b8058;letter-spacing:.25em;font-size:10px}
+.signature-page .signature-hero-copy h1{font-size:clamp(42px,5vw,68px);line-height:.98;letter-spacing:.015em;color:#2b211c;max-width:540px}
+.signature-page .signature-hero-copy>p:not(.eyebrow){font:16px/2 'Cormorant Garamond',Georgia,serif;color:#66574b;max-width:470px}
+.signature-page .signature-cta{background:#641b2b;color:#fff8ef;border-radius:0;min-width:210px;height:50px;letter-spacing:.16em}
+.signature-page .signature-collection{background:#f3eadc;padding-top:36px}
+.signature-page .signature-collection .section-heading h2{font-size:clamp(34px,4vw,48px);letter-spacing:.04em;color:#2b211c}
+.signature-page .signature-collection-intro{color:#786957;font-family:'Cormorant Garamond',Georgia,serif;font-size:17px}
+.signature-page .signature-collection .product-card{background:#fbf7ef;border-color:#ddcdb8}
+@media(max-width:760px){.signature-page .signature-hero{display:flex;flex-direction:column;gap:24px;padding:20px 5% 30px}.signature-page .signature-hero-image{width:100%;height:auto;aspect-ratio:1.12;min-height:0;border-radius:4px}.signature-page .signature-hero-copy{width:100%;max-width:none;padding:0 3px;text-align:left}.signature-page .signature-hero-copy .eyebrow{font-size:9px;margin-bottom:10px}.signature-page .signature-hero-copy h1{font-size:clamp(36px,10vw,48px);line-height:1.02;margin-bottom:13px;max-width:100%}.signature-page .signature-hero-copy>p:not(.eyebrow){font-size:16px;line-height:1.75;margin-bottom:18px;max-width:100%}.signature-page .signature-cta{height:46px;min-width:190px}.signature-page .signature-collection{padding:22px 5% 34px}.signature-page .signature-collection .section-heading h2{font-size:32px}}
+@media(max-width:760px){[dir=rtl] .signature-page .signature-hero-copy{text-align:right}}
