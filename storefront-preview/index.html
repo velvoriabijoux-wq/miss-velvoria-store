@@ -1,42 +1,49 @@
 <!doctype html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f0e7">
-  <meta name="description" content="MISS VELVORIA — une élégance qui se remarque sans jamais s'imposer.">
-  <title>MISS VELVORIA — Maison de Joaillerie</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b1723"><meta name="description" content="MISS VELVORIA — مجوهرات وإكسسوارات مختارة بذوق راقٍ.">
+<title>MISS VELVORIA — Maison de Joaillerie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="announcement"><span>Une élégance pensée dans les moindres détails</span><span class="announcement-right">LIVRAISON EN ALGÉRIE · 69 WILAYAS</span></div>
-  <header class="header">
-    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
-    <nav class="nav nav-left"><a href="#collection" data-fr="Collection" data-ar="المجموعة">Collection</a><a href="#maison" data-fr="La maison" data-ar="عن العلامة">La maison</a></nav>
-    <a class="wordmark" href="#" aria-label="MISS VELVORIA"><span class="wordmark-small">MAISON DE JOAILLERIE</span><span>MISS <i>VELVORIA</i></span><span class="wordmark-line"></span></a>
-    <nav class="nav nav-right"><a href="#journal" data-fr="Le journal" data-ar="المجلة">Le journal</a><button class="language" id="languageToggle">عربي</button><button class="bag-trigger" id="bagTrigger" aria-label="Ouvrir le panier">PANIER <span id="bagCount">0</span></button></nav>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="hero-image" role="img" aria-label="Bijoux élégants dans une lumière douce"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-content"><p class="eyebrow light">L'ART DU DÉTAIL · DEPUIS TOUJOURS</p><h1 data-fr="L'élégance<br>n'a pas besoin<br>de se faire entendre." data-ar="الأناقة<br>لا تحتاج<br>إلى أن ترفع صوتها.">L'élégance<br>n'a pas besoin<br>de se faire entendre.</h1><p class="hero-note" data-fr="Des pièces choisies avec soin. Pour celles qui savent que le vrai raffinement réside dans les détails." data-ar="قطع مختارة بعناية، للمرأة التي تعرف أن الرقي يسكن التفاصيل.">Des pièces choisies avec soin. Pour celles qui savent que le vrai raffinement réside dans les détails.</p><a class="outline-link" href="#collection"><span data-fr="DÉCOUVRIR LA COLLECTION" data-ar="اكتشفي المجموعة">DÉCOUVRIR LA COLLECTION</span><b>↗</b></a></div>
-      <div class="hero-index">01 <span>—</span> 03</div>
-    </section>
-    <section class="intro" id="maison"><span class="intro-mark">M V</span><div><p class="eyebrow">L'ESPRIT VELVORIA</p><h2 data-fr="La beauté se cache<br>dans ce que l'on remarque." data-ar="الجمال يكمن<br>في التفاصيل التي لا تُنسى.">La beauté se cache<br>dans ce que l'on remarque.</h2></div><p class="intro-copy" data-fr="Une sélection d'accessoires au charme intemporel, où chaque détail compte et chaque pièce raconte sa propre élégance." data-ar="اختيارات من الإكسسوارات ذات سحر خالد، حيث لكل تفصيل قيمته ولكل قطعة أناقتها الخاصة.">Une sélection d'accessoires au charme intemporel, où chaque détail compte et chaque pièce raconte sa propre élégance.</p></section>
-    <section class="collection" id="collection">
-      <div class="section-head"><div><p class="eyebrow">SÉLECTION SIGNATURE</p><h2 data-fr="La collection" data-ar="المجموعة">La collection</h2></div><a href="#collection" class="text-link" data-fr="TOUTES LES PIÈCES ↗" data-ar="كل القطع ↗">TOUTES LES PIÈCES ↗</a></div>
-      <div class="filters" id="filters"><button class="filter active" data-filter="all" data-fr="Tout" data-ar="الكل">Tout</button><button class="filter" data-filter="sets" data-fr="Parures" data-ar="أطقم">Parures</button><button class="filter" data-filter="earrings" data-fr="Boucles" data-ar="أقراط">Boucles</button><button class="filter" data-filter="bracelets" data-fr="Bracelets" data-ar="أساور">Bracelets</button><button class="filter" data-filter="rings" data-fr="Bagues" data-ar="خواتم">Bagues</button><label class="search"><span>⌕</span><input id="searchInput" placeholder="Rechercher une pièce…" aria-label="Rechercher"></label></div>
-      <div class="products" id="products"></div>
-      <p class="catalog-note" data-fr="Une sélection qui s'enrichit au fil des collections." data-ar="مجموعة تتجدد مع كل إصدار جديد.">Une sélection qui s'enrichit au fil des collections.</p>
-    </section>
-    <section class="editorial" id="journal"><div class="editorial-photo"></div><div class="editorial-copy"><p class="eyebrow light">LE JOURNAL VELVORIA</p><h2 data-fr="Le luxe est<br>une façon d'être." data-ar="الفخامة<br>أسلوب حضور.">Le luxe est<br>une façon d'être.</h2><p data-fr="Plus qu'un accessoire, une signature. Découvrez l'univers et les inspirations de la maison." data-ar="أكثر من مجرد إكسسوار، إنها بصمة خاصة. اكتشفي عالم العلامة وإلهاماتها.">Plus qu'un accessoire, une signature. Découvrez l'univers et les inspirations de la maison.</p><a class="outline-link" href="#maison"><span data-fr="NOTRE UNIVERS" data-ar="عالمنا">NOTRE UNIVERS</span><b>↗</b></a></div></section>
-    <section class="promise"><div><span>✧</span><p data-fr="Sélection soignée" data-ar="اختيارات بعناية">Sélection soignée</p></div><div><span>◇</span><p data-fr="Commande simple" data-ar="طلب سهل">Commande simple</p></div><div><span>⌖</span><p data-fr="Livraison en Algérie" data-ar="توصيل عبر الجزائر">Livraison en Algérie</p></div></section>
-  </main>
-  <footer class="footer"><div class="footer-top"><div class="footer-brand"><span class="wordmark-small">MAISON DE JOAILLERIE</span><span>MISS <i>VELVORIA</i></span><p data-fr="L'élégance dans chaque détail." data-ar="الأناقة في كل تفصيل.">L'élégance dans chaque détail.</p></div><div><p class="footer-title">EXPLORER</p><a href="#collection">Collection</a><a href="#maison">La maison</a><a href="#journal">Le journal</a></div><div><p class="footer-title">SERVICE CLIENT</p><a href="#footer">Livraison & retours</a><a href="#footer">Nous contacter</a><a href="#footer">Instagram</a></div></div><div class="footer-bottom"><span>© 2026 MISS VELVORIA. TOUS DROITS RÉSERVÉS.</span><span>CONÇU AVEC SOIN · ALGÉRIE</span></div></footer>
-  <div class="overlay" id="overlay"></div><aside class="cart" id="cart" aria-label="Panier"><div class="cart-head"><div><p class="eyebrow">VOTRE SÉLECTION</p><h3 data-fr="Le panier" data-ar="سلة المشتريات">Le panier</h3></div><button class="close-btn" id="closeCart">×</button></div><div class="cart-items" id="cartItems"><p class="empty-cart" data-fr="Votre panier est encore vide." data-ar="سلتك فارغة حالياً.">Votre panier est encore vide.</p></div><div class="cart-bottom"><div class="cart-total"><span>TOTAL</span><strong id="cartTotal">0 DA</strong></div><button class="checkout" id="checkoutBtn" disabled data-fr="CONTINUER LA COMMANDE" data-ar="متابعة الطلب">CONTINUER LA COMMANDE</button><small>Les frais de livraison seront confirmés lors de la commande.</small></div></aside>
-  <dialog class="quick-view" id="quickView"><button class="close-btn quick-close" id="closeQuick">×</button><div id="quickContent"></div></dialog>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js"></script>
+<div class="announcement"><span data-i18n="deliveryLine">توصيل إلى 69 ولاية · أناقة في كل تفصيل</span><span class="announcement-mark">✦</span><span data-i18n="qualityLine">اختيارات بعناية</span></div>
+<header class="site-header">
+  <button class="mobile-menu" id="mobileMenu" aria-label="Menu">☰</button>
+  <nav class="main-nav"><a href="#home" data-i18n="home">الرئيسية</a><a href="#categories" data-i18n="categories">التصنيفات</a><a href="#collection" data-i18n="shop">المتجر</a><a href="#story" data-i18n="ourStory">حكاية العلامة</a></nav>
+  <a class="brand" href="#home" aria-label="MISS VELVORIA"><span class="brand-crown">♛</span><span class="brand-script">Miss</span><span class="brand-name">VELVORIA</span><span class="brand-flourish">◆ ───── ✦ ───── ◆</span></a>
+  <div class="header-actions"><select id="language" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><button class="search-toggle" id="searchToggle" aria-label="Search">⌕</button><button class="bag-button" id="openCart" aria-label="Cart">♧ <span id="cartCount">0</span></button></div>
+</header>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="ابحثي عن قطعة..." aria-label="Search products"><button id="closeSearch">×</button></div>
+<main id="home">
+<section class="hero">
+ <img class="hero-image" src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=2200&q=88" alt="تكوين راقٍ للمجوهرات">
+ <div class="hero-overlay"></div><div class="hero-frame"></div>
+ <div class="hero-content"><p class="eyebrow" data-i18n="heroEyebrow">MAISON DE JOAILLERIE · ALGÉRIE</p><h1 data-i18n="heroTitle">الأناقة تسكن<br>أدقّ التفاصيل</h1><p class="hero-subtitle" data-i18n="heroText">قطع مختارة بعناية، لتكون كل إطلالة توقيعاً خاصاً بكِ.</p><a class="gold-button" href="#collection"><span data-i18n="discover">اكتشفي المجموعة</span><b>↗</b></a></div>
+ <div class="hero-side-note">MISS VELVORIA <span>—</span> EST. 2026</div>
+</section>
+<section class="trust-strip"><div><span>✧</span><p data-i18n="trustQuality">اختيارات منتقاة</p></div><i></i><div><span>◇</span><p data-i18n="trustOrder">طلب سهل وآمن</p></div><i></i><div><span>⌖</span><p data-i18n="trustDelivery">توصيل عبر الجزائر</p></div><i></i><div><span>♡</span><p data-i18n="trustGift">تغليف أنيق</p></div></section>
+<section class="categories-section" id="categories"><div class="section-heading"><p class="eyebrow">THE VELVORIA EDIT</p><h2 data-i18n="categoriesTitle">تسوّقي حسب التصنيف</h2><span class="heading-ornament">✦</span></div>
+<div class="category-grid">
+<button class="category-card" data-category="sets"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=850&q=85" alt="Parures"><span data-i18n="catSets">الأطقم</span><b>↗</b></button>
+<button class="category-card" data-category="earrings"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=850&q=85" alt="Boucles"><span data-i18n="catEarrings">الأقراط</span><b>↗</b></button>
+<button class="category-card" data-category="bracelets"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=850&q=85" alt="Bracelets"><span data-i18n="catBracelets">الأساور</span><b>↗</b></button>
+<button class="category-card" data-category="rings"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=850&q=85" alt="Bagues"><span data-i18n="catRings">الخواتم</span><b>↗</b></button>
+</div></section>
+<section class="collection-section" id="collection"><div class="section-heading"><p class="eyebrow">SIGNATURE COLLECTION</p><h2 data-i18n="collectionTitle">قطع تستحق أن تُختار</h2><span class="heading-ornament">✦</span><p class="section-intro" data-i18n="collectionText">اختاري القطعة التي تشبهكِ، واتركي للتفاصيل أن تتحدث.</p></div>
+<div class="collection-tools"><div class="filter-tabs" id="filterTabs"><button class="filter active" data-filter="all" data-i18n="all">الكل</button><button class="filter" data-filter="sets" data-i18n="catSets">الأطقم</button><button class="filter" data-filter="earrings" data-i18n="catEarrings">الأقراط</button><button class="filter" data-filter="bracelets" data-i18n="catBracelets">الأساور</button><button class="filter" data-filter="rings" data-i18n="catRings">الخواتم</button></div><span class="results-count" id="resultsCount"></span></div>
+<div class="product-grid" id="products"><div class="loading-products" data-i18n="loading">جارٍ تحميل المجموعة...</div></div>
+</section>
+<section class="story-section" id="story"><div class="story-image"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85" alt="تفاصيل ذهبية راقية"></div><div class="story-copy"><p class="eyebrow">THE ART OF DETAIL</p><h2 data-i18n="storyTitle">ليست مجرد قطعة…<br>إنها لمستكِ الخاصة.</h2><p data-i18n="storyText">في MISS VELVORIA نؤمن أن الأناقة لا تحتاج إلى مبالغة. نختار قطعاً تجمع بين الجمال والرقي، لترافق لحظاتكِ اليومية والمميزة.</p><a href="#collection" class="text-link"><span data-i18n="explorePieces">اكتشفي القطع</span> ↗</a></div></section>
+<section class="delivery-banner"><div class="delivery-emblem">✧</div><div><p class="eyebrow">MISS VELVORIA · ALGÉRIE</p><h2 data-i18n="deliveryTitle">أناقتكِ تصلكِ أينما كنتِ</h2><p data-i18n="deliveryText">توصيل متاح عبر 69 ولاية.</p></div><a class="gold-button" href="#collection"><span data-i18n="shopNow">تسوّقي الآن</span><b>↗</b></a></section>
+</main>
+<footer class="footer"><div class="footer-main"><div class="footer-brand"><span class="brand-crown">♛</span><span class="brand-script">Miss</span><span class="brand-name">VELVORIA</span><p data-i18n="footerTag">الأناقة في كل تفصيل.</p></div><div><h3 data-i18n="explore">اكتشفي</h3><a href="#home" data-i18n="home">الرئيسية</a><a href="#categories" data-i18n="categories">التصنيفات</a><a href="#collection" data-i18n="shop">المتجر</a></div><div><h3 data-i18n="service">خدمة الزبائن</h3><a href="#story" data-i18n="ourStory">حكاية العلامة</a><a href="#delivery" data-i18n="deliveryLine">التوصيل</a><a id="instagramLink" href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></div></div><div class="footer-bottom"><span>© 2026 MISS VELVORIA</span><span>MAISON DE JOAILLERIE · ALGÉRIE</span></div></footer>
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2 data-i18n="yourBag">سلة المشتريات</h2></div><button id="closeCart" class="close-button">×</button></div><div id="cartItems" class="cart-items"></div><div class="drawer-bottom"><div class="total-row"><span data-i18n="subtotal">المجموع</span><strong id="cartTotal">0 دج</strong></div><button class="checkout-button" id="checkoutButton" disabled data-i18n="checkout">إتمام الطلب</button><p data-i18n="deliveryNote">يتم تأكيد مصاريف التوصيل عند الطلب.</p></div></aside>
+<dialog class="product-modal" id="productModal"><button class="modal-close" id="closeProduct">×</button><div id="productModalContent"></div></dialog>
+<dialog class="checkout-modal" id="checkoutModal"><button class="modal-close" id="closeCheckout">×</button><div class="checkout-content"><p class="eyebrow">MISS VELVORIA</p><h2 data-i18n="checkoutTitle">أكملي طلبكِ</h2><p class="checkout-intro" data-i18n="checkoutIntro">أدخلي معلوماتكِ لتأكيد الطلب.</p><form id="checkoutForm"><label><span data-i18n="fullName">الاسم الكامل</span><input name="customer_name" required minlength="2" maxlength="100"></label><label><span data-i18n="phone">رقم الهاتف</span><input name="phone" required inputmode="tel" pattern="[+0-9 ()-]{7,25}" maxlength="25"></label><div class="form-row"><label><span data-i18n="wilaya">الولاية</span><select name="wilaya_code" id="wilayaSelect" required></select></label><label><span data-i18n="commune">البلدية</span><input name="commune" required minlength="2" maxlength="100"></label></div><label><span data-i18n="address">العنوان بالتفصيل</span><textarea name="address" required minlength="5" maxlength="300" rows="2"></textarea></label><label><span data-i18n="note">ملاحظة (اختياري)</span><textarea name="customer_note" maxlength="500" rows="2"></textarea></label><div class="checkout-summary"><span data-i18n="orderTotal">إجمالي الطلب</span><strong id="checkoutTotal">0 دج</strong></div><button class="checkout-button" type="submit" id="submitOrder" data-i18n="confirmOrder">تأكيد الطلب</button><p class="form-message" id="checkoutMessage" role="status"></p></form></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="./app.js"></script>
 </body></html>
