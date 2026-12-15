@@ -45,3 +45,76 @@ body,button,input,select,textarea{font-family:var(--body-font),sans-serif}
 .editorial-link{display:inline-flex;align-items:center;gap:24px;padding:12px 18px;border:1px solid var(--gold);background:var(--wine);color:#fff8ee;font-size:10px;letter-spacing:.12em}
 .editorial-link span{color:var(--gold-light);font-size:16px}
 @media(max-width:620px){.editorial-section{grid-template-columns:1fr;gap:24px;padding:42px 18px 46px}.editorial-image{height:245px;border-radius:9px}.editorial-copy h2{font-size:38px}.editorial-copy>p:not(.eyebrow){font-size:13px;line-height:1.85}.editorial-link{width:100%;justify-content:space-between}}
+
+/* Exact approved ivory editorial storefront */
+.announcement{height:34px;background:#f8f2e9;color:#241c1a;border-bottom:1px solid #d9c8ae;font-size:11px;letter-spacing:.09em;gap:9px;font-weight:600}
+.reference-header{height:154px;display:flex;justify-content:center;position:relative;background:#f2e8da;border-bottom:1px solid #d9c8ae}
+.reference-header .brand{min-width:0;gap:0}
+.reference-header .brand-emblem{width:82px;height:82px;margin:0 auto -3px;object-fit:contain}
+.reference-header .brand-wordmark{font:500 32px/1.05 'Playfair Display',Georgia,serif;letter-spacing:.1em;color:#171311}
+.reference-header .brand-submark{display:none}
+.reference-header .main-nav{position:absolute;left:5%;gap:22px;font-size:9px}
+.reference-header .header-actions{position:absolute;right:5%;gap:13px}
+.reference-header .header-actions select{font-size:10px}
+.reference-header .mobile-menu{display:none}
+.search-panel{top:154px}
+.reference-store{background:#f8f2e9}
+.editorial-section{display:grid;grid-template-columns:minmax(260px,40%) 1fr;align-items:center;gap:5.5%;padding:54px 7.5%;background:#f8f2e9;border:0}
+.editorial-image{height:330px;border-radius:12px;overflow:hidden}
+.editorial-image img{width:100%;height:100%;object-fit:cover;object-position:center}
+.editorial-copy{max-width:610px}
+.editorial-copy .eyebrow{display:none}
+.editorial-copy h1{font:clamp(32px,3.5vw,43px)/1.15 'Playfair Display',Georgia,serif;letter-spacing:.025em;color:#171311;margin:0 0 18px}
+.editorial-copy>p:not(.eyebrow){font:15px/1.8 'DM Sans',sans-serif;color:#211c19;margin:0 0 22px}
+.editorial-link{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-width:150px;padding:11px 24px;border:0;border-radius:30px;background:#68172b;color:#fff8ef;font-size:11px;letter-spacing:.1em}
+.editorial-link span{display:none}
+.reference-collection{padding:10px 7.5% 48px;background:#f8f2e9}
+.reference-collection .section-heading{margin:0 auto 30px}
+.reference-collection .section-heading h2{font:36px/1.2 'Playfair Display',Georgia,serif;letter-spacing:.04em;color:#171311}
+.reference-collection .section-heading .heading-ornament{margin:4px auto 0;width:fit-content;border-top:1px solid #b89a68;padding-top:4px}
+.reference-collection .collection-tools{display:none}
+.reference-collection .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1160px}
+.reference-collection .product-card{padding:11px 11px 14px;border:1px solid #cbb99e;border-radius:11px;background:#fffdf9;box-shadow:none}
+.reference-collection .product-card:hover{transform:none;box-shadow:0 5px 18px rgba(40,24,16,.06)}
+.reference-collection .product-photo{aspect-ratio:.78;border-radius:7px;background:#e9ddce}
+.reference-collection .product-photo img{object-fit:cover}
+.reference-collection .product-badge,.reference-collection .product-category,.reference-collection .stock-note,.reference-collection .product-actions{display:none}
+.reference-collection .product-info{padding:14px 2px 5px}
+.reference-collection .product-name{font:15px 'Playfair Display',Georgia,serif;letter-spacing:.03em;text-transform:uppercase;color:#211b18;margin:0 0 9px}
+.reference-collection .product-price{font-size:11px;letter-spacing:.08em;color:#211b18}
+.reference-collection .old-price{color:#a69a8d}
+.reference-story{display:none}
+.reference-footer{background:#f6eee4;color:#211b18;border-top:1px solid #d9c8ae;padding:18px 7.5% 14px}
+.reference-footer .footer-main{grid-template-columns:1fr;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 0 12px;text-align:center}
+.reference-footer .footer-brand{display:none}
+.reference-footer .footer-main>div:not(:first-child){display:flex;flex-direction:row;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap}
+.reference-footer .footer-main a,.reference-footer .footer-main span{font-size:9px;letter-spacing:.12em;color:#211b18}
+.reference-footer .footer-bottom{justify-content:center;border:0;padding:0;font-size:8px;letter-spacing:.1em;color:#6c5a4b}
+@media(max-width:700px){
+ .reference-header{height:122px}
+ .reference-header .brand-emblem{width:67px;height:67px}
+ .reference-header .brand-wordmark{font-size:26px}
+ .reference-header .main-nav{display:none}
+ .reference-header .main-nav.open{display:flex;position:absolute;top:100%;left:0;right:0;z-index:8;background:#f2e8da;padding:18px;flex-direction:column;align-items:flex-start}
+ .reference-header .mobile-menu{display:block;position:absolute;left:14px;border:0;background:none;color:#4b1723;font-size:22px}
+ .reference-header .header-actions{right:12px;gap:7px}
+ .reference-header .header-actions select{max-width:64px;font-size:8px}
+ .reference-header .header-actions button{font-size:17px}
+ .search-panel{top:122px}
+ .editorial-section{grid-template-columns:1fr;gap:22px;padding:28px 7.5% 34px}
+ .editorial-image{height:230px;border-radius:11px}
+ .editorial-copy h1{font-size:30px;margin-bottom:12px}
+ .editorial-copy>p:not(.eyebrow){font-size:13px;line-height:1.75;margin-bottom:16px}
+ .editorial-link{min-width:142px;padding:10px 22px;font-size:10px}
+ .reference-collection{padding:8px 7.5% 30px}
+ .reference-collection .section-heading{margin-bottom:20px}
+ .reference-collection .section-heading h2{font-size:27px}
+ .reference-collection .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .reference-collection .product-card{padding:8px;border-radius:9px}
+ .reference-collection .product-info{padding:10px 1px 4px}
+ .reference-collection .product-name{font-size:12px;line-height:1.5}
+ .reference-collection .product-price{font-size:10px}
+ .reference-footer{padding:14px 5% 12px}
+ .reference-footer .footer-main>div:not(:first-child){gap:8px}
+ .reference-footer .footer-main a,.reference-footer .footer-main span{font-size:7px}
+}
