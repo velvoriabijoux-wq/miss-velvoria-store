@@ -10,7 +10,16 @@
 <label>مصاريف التوصيل الافتراضية (دج)<input name="delivery_fee_default_dzd" type="number" min="0" value="0"></label>
 <label>رقم WhatsApp<input name="whatsapp_number" type="text" placeholder="213..."></label>
 <label>رابط Instagram<input name="instagram_url" type="url" placeholder="https://instagram.com/..."></label>
-<label>الخط الرئيسي للعناوين<select name="heading_font"><option>Playfair Display</option><option>Cormorant Garamond</option><option>Cinzel</option><option>Amiri</option></select></label>
+<label>الخط الرئيسي للعناوين<select name="heading_font"><option>Cormorant Garamond</option><option>Cinzel</option><option>Playfair Display</option><option>Amiri</option></select></label>
+<label>عدد المنتجات في السطر (كمبيوتر)<select name="product_columns_desktop"><option value="2">2 — صور كبيرة جداً</option><option value="3">3 — عرض واسع</option><option value="4">4 — متوازن</option><option value="5">5 — عرض كثيف</option></select></label>
+<label>عدد المنتجات في السطر (هاتف)<select name="product_columns_mobile"><option value="1">1 — صورة كبيرة</option><option value="2">2 — بطاقات جنباً إلى جنب</option></select></label>
+<label>التوصيل المجاني ابتداءً من (دج)<input name="free_shipping_threshold_dzd" type="number" min="0" value="10000"></label>
+<label class="wide">عنوان الواجهة الرئيسية<input name="hero_title" maxlength="100"></label>
+<label class="wide">الجملة الصغيرة فوق العنوان<input name="hero_eyebrow" maxlength="100"></label>
+<label class="wide">وصف الواجهة الرئيسية<textarea name="hero_text" rows="3" maxlength="500"></textarea></label>
+<label>نص زر الواجهة<input name="hero_button_text" maxlength="40"></label>
+<label class="wide">عنوان مجموعة المنتجات<input name="collection_title" maxlength="100"></label>
+<label class="wide">وصف مجموعة المنتجات<textarea name="collection_intro" rows="2" maxlength="300"></textarea></label>
 <label>خط النصوص العادية<select name="body_font"><option>DM Sans</option><option>Cormorant Garamond</option><option>Amiri</option></select></label>
 <label class="wide">الشعار (PNG شفاف أو SVG أو WEBP)<input type="file" name="logo_file" accept="image/png,image/webp,image/svg+xml"></label>
 <label>صورة الواجهة الرئيسية<input type="file" name="hero_file" accept="image/*"></label>
