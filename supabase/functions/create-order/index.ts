@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const staticOrigins=["https://miss-velvoria-preview.vercel.app","https://miss-velvoria-preview-dshanous-9603.vercel.app","https://miss-velvoria-preview-e3gj8xo9s-dshanous-9603.vercel.app"];
+const staticOrigins=["https://miss-velvoria-preview.vercel.app",
+  "https://miss-velvoria-preview-dshanous-9603.vercel.app","https://miss-velvoria-preview-dshanous-9603.vercel.app","https://miss-velvoria-preview-e3gj8xo9s-dshanous-9603.vercel.app"];
 const allowedOrigins=new Set([...staticOrigins,...(Deno.env.get("STORE_ALLOWED_ORIGINS")??"").split(",").map(v=>v.trim()).filter(Boolean),Deno.env.get("STORE_ALLOWED_ORIGIN")??""].filter(Boolean));
 const headersFor=(origin:string)=>({"Access-Control-Allow-Origin":allowedOrigins.has(origin)?origin:"null","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"});
 const json=(body:unknown,status=200,origin="")=>new Response(JSON.stringify(body),{status,headers:{...headersFor(origin),"Content-Type":"application/json"}});
@@ -19,7 +20,7 @@ Deno.serve(async(req)=>{
  const admin=createClient(supabaseUrl,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
  const normalizedItems=items.map((item:any)=>({product_id:text(item?.product_id,64),quantity:Number(item?.quantity)}));
  if(normalizedItems.some((item)=>! /^[0-9a-f-]{36}$/i.test(item.product_id)||!Number.isInteger(item.quantity)))return json({error:"Invalid products."},400,origin);
- const {data:orderId,error}=await admin.rpc("place_store_order",{p_customer_name:customer_name,p_phone:phone,p_wilaya_code:wilaya_code,p_wilaya_name:wilaya_name,p_commune:commune,p_address:address,p_customer_note:customer_note,p_items:normalizedItems});
+ const {data:orderId,error}=await admin.rpc("place_store_order",{p_customer_name:customer_name,p_phone:phone,p_wilaya_code:wilaya_code,p_wilaya_name:wilaya_name,p_commune:commune,p_address:address,p_customer_note:customer_note,p_items:normalizedItems,p_language:language});
  if(error||!orderId)return json({error:error?.message?.includes("المنتج")?error.message:"Could not place this order. Please review availability and try again."},409,origin);
  const {data:order}=await admin.from("orders").select("order_number,total_dzd").eq("id",orderId).single();
  const botToken=Deno.env.get("TELEGRAM_BOT_TOKEN")??"",chatId=Deno.env.get("TELEGRAM_CHAT_ID")??"";
