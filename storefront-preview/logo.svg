@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="MISS VELVORIA emblem"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e4ad"/><stop offset=".45" stop-color="#a87932"/><stop offset="1" stop-color="#f4d99a"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8b263c"/><stop offset="1" stop-color="#3d0d1b"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M120 10 106 39 91 20 94 48 70 38 84 63 58 65 88 82 120 71 152 82 182 65 156 63 170 38 146 48 149 20 134 39Z"/><path d="M83 75 Q120 90 157 75 L148 93 Q120 103 92 93Z"/><path d="M52 113 Q72 90 92 113 Q106 129 120 108 Q134 129 148 113 Q168 90 188 113"/><path d="M60 130 Q82 149 102 130 M180 130 Q158 149 138 130"/><path d="M120 80 V105"/></g><path d="M120 92 137 113 120 134 103 113Z" fill="#16100f" stroke="url(#g)" stroke-width="2"/><text x="120" y="178" text-anchor="middle" fill="#171211" font-family="Georgia,serif" font-size="86" font-style="italic" font-weight="bold">V</text><g fill="url(#r)" stroke="url(#g)" stroke-width="2"><path d="M119 145 C91 120 73 137 91 156 C100 165 112 162 120 153 C128 162 140 165 149 156 C167 137 149 120 121 145Z"/><path d="M119 149 C101 169 99 190 112 196 L120 178 128 196 C141 190 139 169 121 149Z"/></g><circle cx="120" cy="151" r="8" fill="#6f1529" stroke="url(#g)" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Miss Velvoria crest">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4dfb1"/><stop offset=".34" stop-color="#b58a4b"/><stop offset=".62" stop-color="#f7e6c1"/><stop offset="1" stop-color="#98703b"/></linearGradient>
+ <linearGradient id="wine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9c3048"/><stop offset="1" stop-color="#4b1425"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
+</defs>
+<!-- crown -->
+<g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+ <path stroke-width="4" d="M92 87 C76 70 69 48 78 34 C91 49 101 59 111 62 C112 43 124 24 140 15 C145 35 151 51 160 57 C169 51 175 35 180 15 C196 24 208 43 209 62 C219 59 229 49 242 34 C251 48 244 70 228 87"/>
+ <path stroke-width="4" d="M89 91 Q160 119 231 91 L219 117 Q160 139 101 117Z"/>
+ <path stroke-width="2" d="M104 99 Q160 119 216 99 M160 58 V91"/>
+ <path stroke-width="2" d="M119 77 l-8 -13 M201 77 l8 -13 M139 82 l-3 -17 M181 82 l3 -17"/>
+</g>
+<path d="M160 72 C148 84 149 99 160 106 C171 99 172 84 160 72Z" fill="#211719" stroke="url(#gold)" stroke-width="3"/>
+<!-- monogram -->
+<path d="M73 133 L118 133 L160 239 L202 133 L247 133 L177 275 Q160 292 143 275Z" fill="none" stroke="#24191a" stroke-width="13" stroke-linejoin="miter"/>
+<path d="M73 133 L118 133 L160 239 L202 133 L247 133 L177 275 Q160 292 143 275Z" fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linejoin="miter"/>
+<path d="M95 144 L124 144 L160 231 L196 144 L225 144" fill="none" stroke="url(#gold)" stroke-width="1.4" opacity=".85"/>
+<!-- velvet bow -->
+<g fill="url(#wine)" stroke="url(#gold)" stroke-width="2.5" stroke-linejoin="round">
+ <path d="M142 189 C112 155 80 158 74 181 C68 205 103 215 143 202Z"/>
+ <path d="M178 189 C208 155 240 158 246 181 C252 205 217 215 177 202Z"/>
+ <path d="M151 198 C125 222 123 249 141 260 L160 222 L179 260 C197 249 195 222 169 198Z"/>
+ <path d="M160 183 C147 183 140 193 145 204 C150 216 170 216 175 204 C180 193 173 183 160 183Z"/>
+</g>
+<circle cx="160" cy="199" r="8" fill="#201719" stroke="url(#gold)" stroke-width="2"/>
+<!-- delicate stars -->
+<g fill="url(#gold)"><path d="M53 163 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4Z"/><path d="M267 163 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4Z"/><circle cx="160" cy="8" r="3"/></g>
+</svg>
