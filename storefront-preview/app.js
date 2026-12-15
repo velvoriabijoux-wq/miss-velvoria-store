@@ -1,6 +1,7 @@
-import { db } from "./config.js";
+import { db, BRAND_LOGO } from "./config.js";
 
 const BUCKET = "velvoria-products";
+document.querySelectorAll("[data-brand-logo]").forEach(img => { img.src = BRAND_LOGO; });
 const fallbackImages = {
   sets: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=82",
   earrings: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=82",
