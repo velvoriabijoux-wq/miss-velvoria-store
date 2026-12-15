@@ -118,3 +118,68 @@ body,button,input,select,textarea{font-family:var(--body-font),sans-serif}
  .reference-footer .footer-main>div:not(:first-child){gap:8px}
  .reference-footer .footer-main a,.reference-footer .footer-main span{font-size:7px}
 }
+
+/* Restored cinematic Arabic-first VELVORIA storefront — approved reference */
+.announcement{height:30px;background:#2d1018;color:#e8d9c5;border-bottom:1px solid rgba(184,154,104,.35);font-size:9px;letter-spacing:.12em;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10px}
+.restored-header{height:112px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 5%;background:#f7f0e8;border-bottom:1px solid #d9c8ae;position:sticky;top:0;z-index:5}
+.restored-header .brand{grid-column:2;display:flex;flex-direction:column;align-items:center;gap:0;min-width:0}
+.restored-header .brand-emblem{width:78px;height:72px;object-fit:contain;margin:0 auto -5px}
+.restored-header .brand-wordmark{font:500 23px/1 'Playfair Display',Georgia,serif;letter-spacing:.12em;color:#241318}
+.restored-header .brand-submark{display:none}
+.restored-header .main-nav{display:flex;gap:22px;font-size:10px}
+.restored-header .header-actions{justify-content:flex-end;gap:13px}
+.restored-header .mobile-menu{display:none}
+.hero{height:min(790px,calc(100svh - 160px));min-height:590px;position:relative;overflow:hidden;background:#21151a;color:#f7f0e8}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:brightness(.72) saturate(.68)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,12,17,.12),rgba(27,13,19,.22) 40%,rgba(24,12,17,.76) 100%)}
+.hero-frame{position:absolute;inset:16px;border:1px solid rgba(211,184,139,.55)}
+.hero-content{position:absolute;right:9%;left:auto;top:50%;transform:translateY(-48%);max-width:560px;text-align:right}
+.hero .eyebrow{font:14px 'Amiri',serif;letter-spacing:.08em;color:#d8c29e;margin-bottom:22px}
+.hero h1{font:clamp(54px,6vw,86px)/1.28 'Amiri',serif;font-weight:400;letter-spacing:0;margin:0 0 20px;color:#fffaf2}
+.hero-subtitle{font:22px/1.9 'Amiri',serif;color:#f0e6dc;margin:0 0 26px;max-width:510px}
+.gold-button{display:inline-flex;align-items:center;justify-content:space-between;gap:40px;min-width:245px;padding:17px 24px;border:1px solid #c4a46c;background:rgba(75,23,35,.72);color:#f7ecdc;font:17px 'Amiri',serif;letter-spacing:0}
+.gold-button b{font:22px Georgia,serif;color:#e2c38b}
+.hero-side-note{position:absolute;left:5%;bottom:35px;writing-mode:vertical-rl;font:9px 'Playfair Display',serif;letter-spacing:.2em;color:#e2cfad}
+.trust-strip{background:#f0e7da}
+.collection-section{background:#f7f0e8;padding:72px 7% 82px}
+.collection-section .section-heading h2{font:42px 'Amiri',serif;color:#4b1723}
+.collection-section .section-intro{font:16px 'Amiri',serif}
+.collection-section .product-card{background:#fffdf9;border-color:#d7c6ad}
+.collection-section .product-name{font:20px 'Amiri',serif}
+.footer{background:#241218;color:#e8dccb}
+@media(max-width:700px){
+ .announcement{height:29px;font-size:8px;letter-spacing:.05em}
+ .restored-header{height:78px;padding:0 12px;grid-template-columns:42px 1fr 108px}
+ .restored-header .mobile-menu{display:block;grid-column:1;grid-row:1;border:0;background:none;color:#4b1723;font-size:23px}
+ .restored-header .brand{grid-column:2;grid-row:1}
+ .restored-header .brand-emblem{width:55px;height:52px}
+ .restored-header .brand-wordmark{font-size:17px}
+ .restored-header .main-nav{display:none;position:absolute;top:78px;left:0;right:0;background:#f7f0e8;padding:18px 22px;border-bottom:1px solid #d9c8ae;flex-direction:column;align-items:flex-start;z-index:8}
+ .restored-header .main-nav.open{display:flex}
+ .restored-header .header-actions{grid-column:3;grid-row:1;gap:6px}
+ .restored-header .header-actions select{max-width:55px;font-size:8px}
+ .restored-header .header-actions button{font-size:17px}
+ .search-panel{top:78px}
+ .hero{height:calc(100svh - 108px);min-height:590px;max-height:820px}
+ .hero-image{object-position:57% center}
+ .hero-overlay{background:linear-gradient(180deg,rgba(24,9,14,.08),rgba(28,12,18,.22) 32%,rgba(25,10,16,.78) 100%)}
+ .hero-frame{inset:9px}
+ .hero-content{right:7%;left:7%;top:49%;transform:translateY(-43%);max-width:none;text-align:right}
+ .hero .eyebrow{font-size:13px;margin-bottom:14px}
+ .hero h1{font-size:clamp(48px,12vw,66px);line-height:1.28;margin-bottom:16px}
+ .hero-subtitle{font-size:17px;line-height:1.9;margin-bottom:24px}
+ .gold-button{min-width:220px;padding:14px 18px;font-size:16px}
+ .hero-side-note{display:none}
+ .trust-strip{padding:19px 5%;grid-template-columns:1fr 1px 1fr;row-gap:14px}
+ .trust-strip>i:nth-of-type(2){display:none}
+ .trust-strip>div{justify-content:flex-start;padding:0 8px}
+ .trust-strip>div:nth-of-type(n+3){border-top:1px solid var(--line);padding-top:13px}
+ .trust-strip p{font-size:8px}
+ .collection-section{padding:54px 15px 60px}
+ .section-heading h2{font-size:34px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .product-card{padding:7px}
+ .product-name{font-size:17px}
+}
+[dir=rtl] .hero-content{right:9%;left:auto;text-align:right}
+@media(max-width:700px){[dir=rtl] .hero-content{right:7%;left:7%}}
