@@ -1,32 +1,46 @@
-# Backend setup for MISS VELVORIA
+# MISS VELVORIA — setup & launch
 
-## 1. Supabase database
-Run `supabase/migrations/202612140001_store.sql` in the Supabase SQL Editor.
+## Application
+- Public storefront: multilingual-ready catalogue, product details, cart and guest checkout.
+- Admin area: open \`/admin\`, sign in with the private administrator account, add/edit products, upload product photos, set prices and stock, and update order status.
+- Customers do not create accounts. Checkout collects the minimum delivery information and submits the order through the \`create-order\` Supabase Edge Function.
+- Product photos are stored in the public \`velvoria-products\` bucket. Only authenticated store administrators can upload or change files.
 
-## 2. Connect the project
-Set these build environment variables in the hosting provider:
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_PUBLISHABLE_KEY`
+## Supabase project
+Project ref: \`ygokaaeqehbxjwxwrbpm\`
 
-Never use a Supabase service-role key in VITE_ variables or browser code.
+The database and the following Edge Functions are already provisioned:
+- \`create-order\`: validates guest checkout, calculates totals from database prices, saves the order atomically, deducts stock, and sends the Telegram notification when bot secrets are configured.
+- \`claim-admin\`: one-time first administrator activation. Never remove its server-side verification.
+- Database migrations are in \`supabase/migrations\`. The live database already has the migrations applied; do not re-run the initial schema migration against the live project.
 
-## 3. Telegram order alerts
-Deploy the Edge Function `notify-new-order` (the included `supabase/config.toml` requires a valid Supabase JWT) and configure these Supabase function secrets:
-- `TELEGRAM_BOT_TOKEN` — the existing bot token (keep private)
-- `TELEGRAM_CHAT_ID` — the private chat ID for the store owner
+## Vercel environment variables
+Configure these for Preview and Production:
+- \`VITE_SUPABASE_URL\` = the Supabase project URL.
+- \`VITE_SUPABASE_PUBLISHABLE_KEY\` = the legacy Supabase anon JWT key (public browser key). Never put a service-role or secret key in a \`VITE_\` variable.
 
-The function sends only new order notifications. The database remains the source of truth for orders and inventory.
+After adding or changing environment variables, redeploy the project.
 
-## 4. Create the private administrator
-Create an account in Supabase Authentication, then add that account's UUID to `public.admin_users` from the SQL Editor:
-```sql
-insert into public.admin_users(user_id)
-select id from auth.users where email = 'YOUR_ADMIN_EMAIL';
-```
-Do not make the admin table publicly writable.
+## First administrator
+1. Open the deployed site and go to \`/admin\`.
+2. On first setup, create the administrator account with an email and a strong password.
+3. Enter the one-time activation code supplied privately by the store owner.
+4. If email confirmation is enabled in Supabase Auth, confirm the email, return to \`/admin\`, then sign in and enter the activation code in the first-login field.
+5. Once claimed, the activation code is consumed and only users in \`public.admin_profiles\` can access the dashboard.
 
-## 5. Launch checklist
-- Add real product photos, Arabic/French/English names, DZD prices and stock.
-- Confirm the exact delivery fees and delivery coverage before showing them to customers.
-- Test one order end-to-end and verify stock reduction, admin visibility and Telegram alert.
-- Configure a hosting provider and custom domain; only then share the public store link.
+Do not add administrator UUIDs manually through a public client, and do not expose the activation code in source control.
+
+## Server-side secrets
+Keep these only in Supabase Edge Function secrets:
+- \`SUPABASE_SERVICE_ROLE_KEY\` (or the supported Supabase secret-key configuration)
+- \`TELEGRAM_BOT_TOKEN\`
+- \`TELEGRAM_CHAT_ID\`
+
+Never place these values in GitHub, browser code, or Vercel \`VITE_\` variables.
+
+## Before accepting real orders
+- Add each real product photo, price, stock quantity and accurate description through \`/admin\`.
+- Check delivery charges and the exact wilaya coverage in store settings.
+- Place a test order and verify the order appears in the admin panel and Telegram.
+- Confirm that cancelling an unshipped order restores stock, and reactivating it deducts stock again only when stock is available.
+- Test the deployed storefront on a phone before sharing the link.
