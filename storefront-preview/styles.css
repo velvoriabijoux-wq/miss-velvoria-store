@@ -422,3 +422,12 @@ body,button,input,select,textarea{font-family:var(--body-font),sans-serif}
  .signature-page .signature-header .brand-emblem{width:58px;height:54px}
  .signature-page .signature-header .brand-wordmark{font-size:15px}
 }
+
+
+/* Logo background correction: never darken the original emblem */
+.signature-page .signature-header .brand,
+.signature-page .signature-header .brand-emblem{background:transparent!important}
+.signature-page .signature-header .brand-emblem{
+ mix-blend-mode:normal!important;
+ filter:none!important;
+}
