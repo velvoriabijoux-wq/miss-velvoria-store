@@ -482,3 +482,69 @@ body,button,input,select,textarea{font-family:var(--body-font),sans-serif}
  .signature-page .wordmark-subtitle{font-size:6px;letter-spacing:.14em}
  .signature-page .wordmark-ornament{font-size:7px}
 }
+
+/* Victorian goldwork: engraved, antique-metal finish */
+.signature-page{
+ --gold-metal:#d7b45f;
+ --gold-deep:#8d672c;
+ --gold-pale:#f4df9a;
+ --gold-shadow:#6d4b20;
+}
+.signature-page .wordmark-crown,
+.signature-page .wordmark-subtitle,
+.signature-page .wordmark-ornament,
+.signature-page .footer-victorian-mark span,
+.signature-page .footer-victorian-mark small{
+ color:var(--gold-metal);
+ background:linear-gradient(115deg,#80551f 0%,#c49a45 18%,#f6e4a1 34%,#a9782e 51%,#f0d68a 68%,#9a702c 84%,#e4c16b 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ text-shadow:0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(69,39,12,.14);
+}
+.signature-page .wordmark-ornament{
+ font-size:0; width:230px; height:15px; margin-top:5px; position:relative;
+ background:none; -webkit-text-fill-color:initial; text-shadow:none;
+}
+.signature-page .wordmark-ornament:before{
+ content:"";position:absolute;left:0;right:0;top:7px;height:1px;
+ background:linear-gradient(90deg,transparent,#9a702c 12%,#f4df9a 28%,#a9782e 50%,#f4df9a 72%,#9a702c 88%,transparent);
+}
+.signature-page .wordmark-ornament:after{
+ content:"❧  ❦  ❧";position:absolute;inset:-3px 0 auto;text-align:center;
+ font:17px/1 Georgia,serif;letter-spacing:.16em;
+ color:#c49a45;background:linear-gradient(110deg,#8d672c,#f4df9a 35%,#a9782e 55%,#f4df9a 75%,#8d672c);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.signature-page .signature-header .brand.victorian-wordmark:before,
+.signature-page .signature-header .brand.victorian-wordmark:after{
+ height:1px;
+ background:linear-gradient(90deg,transparent,#9b702e 20%,#f2d98d 52%,#9b702e 82%,transparent);
+ box-shadow:0 1px 0 rgba(255,255,255,.45);
+}
+.signature-page .signature-hero-copy:before{
+ content:"❧  ❦  ❧";font-size:31px;letter-spacing:.28em;
+ background:linear-gradient(105deg,#8d672c 0%,#e4c16b 22%,#fff0b4 38%,#b18236 54%,#f1d98e 73%,#8d672c 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ text-shadow:0 1px 3px rgba(20,8,10,.5);
+}
+.signature-page .signature-collection .section-heading:after{
+ content:"❧  ❦  ❧";display:block;width:max-content;margin:17px auto 0;
+ font:22px/1 Georgia,serif;letter-spacing:.25em;
+ background:linear-gradient(100deg,#8d672c,#e5c36f 28%,#fff0b4 45%,#a9782e 60%,#f1d98e 78%,#8d672c);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.signature-page .signature-footer{position:relative;overflow:hidden}
+.signature-page .signature-footer:before,
+.signature-page .signature-footer:after{
+ content:"❧";position:absolute;top:18px;color:#d7b45f;font:42px Georgia,serif;opacity:.82;
+ background:linear-gradient(120deg,#8d672c,#f4df9a 45%,#a9782e);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.signature-page .signature-footer:before{left:24px}
+.signature-page .signature-footer:after{right:24px;transform:scaleX(-1)}
+@media(max-width:760px){
+ .signature-page .wordmark-ornament{width:155px;height:12px}
+ .signature-page .wordmark-ornament:after{font-size:14px;top:-2px}
+ .signature-page .signature-hero-copy:before{font-size:25px;letter-spacing:.2em}
+ .signature-page .signature-footer:before{left:10px;font-size:30px}
+ .signature-page .signature-footer:after{right:10px;font-size:30px}
+}
