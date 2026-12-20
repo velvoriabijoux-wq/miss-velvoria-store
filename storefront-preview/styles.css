@@ -401,3 +401,24 @@ body,button,input,select,textarea{font-family:var(--body-font),sans-serif}
 }
 [dir=rtl] .signature-page .signature-hero-copy{text-align:right;left:auto;right:10%}
 @media(max-width:760px){[dir=rtl] .signature-page .signature-hero-copy{right:7%;left:7%}}
+
+
+/* Header identity refinement: larger original emblem, visually blended into ivory header */
+.signature-page .signature-header{height:118px}
+.signature-page .signature-header .brand-emblem{
+ width:88px;height:82px;object-fit:contain;margin:0;
+ mix-blend-mode:multiply;
+}
+.signature-page .signature-header .brand-wordmark{
+ font-size:27px;letter-spacing:.11em;line-height:1.05;
+}
+@media(max-width:760px){
+ .signature-page .signature-header{height:96px}
+ .signature-page .signature-header .brand-emblem{width:66px;height:61px}
+ .signature-page .signature-header .brand-wordmark{font-size:18px;letter-spacing:.07em}
+ .signature-page .signature-header .header-actions{bottom:8px}
+}
+@media(max-width:420px){
+ .signature-page .signature-header .brand-emblem{width:58px;height:54px}
+ .signature-page .signature-header .brand-wordmark{font-size:15px}
+}
