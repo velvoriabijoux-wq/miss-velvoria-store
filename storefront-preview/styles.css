@@ -341,3 +341,27 @@ body,button,input,select,textarea{font-family:var(--body-font),sans-serif}
  .signature-page .signature-hero-copy>p:not(.eyebrow){font-size:17px;line-height:1.7}
 }
 @media(min-width:761px){.signature-page .signature-hero{min-height:620px}}
+
+
+/* Quiet French ornamental flourish — decorative only, no audio or motion */
+.signature-page .signature-hero-copy::before{
+ content:"❧  ✦  ❧";
+ display:block;
+ width:max-content;
+ margin:0 0 24px;
+ color:#c9a86a;
+ font-family:Georgia,serif;
+ font-size:25px;
+ line-height:1;
+ letter-spacing:.22em;
+ text-shadow:0 1px 0 rgba(255,255,255,.55);
+}
+.signature-page .signature-collection .section-heading::after{
+ content:"—  ❦  —";
+ display:block;
+ margin-top:13px;
+ color:#c9a86a;
+ font-family:Georgia,serif;
+ font-size:18px;
+ letter-spacing:.22em;
+}
