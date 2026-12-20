@@ -431,3 +431,54 @@ body,button,input,select,textarea{font-family:var(--body-font),sans-serif}
  mix-blend-mode:normal!important;
  filter:none!important;
 }
+
+/* Victorian maison wordmark — replaces the emblem logo */
+.signature-page .signature-header .brand.victorian-wordmark{
+  grid-column:2; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:0; min-width:0; width:max-content; max-width:100%; color:var(--wine); text-align:center;
+  position:relative; padding:7px 18px 5px; margin:auto;
+}
+.signature-page .wordmark-crown{font-size:19px; line-height:1; color:var(--gold); margin-bottom:1px}
+.signature-page .wordmark-name{
+  font-family:'Cormorant Garamond',Georgia,serif; font-weight:600;
+  font-size:clamp(27px,3.15vw,43px); letter-spacing:.105em; line-height:.98;
+  white-space:nowrap; text-shadow:0 1px 0 rgba(255,255,255,.45);
+}
+.signature-page .wordmark-subtitle{
+  font-family:'Cormorant Garamond',Georgia,serif; font-size:9px; letter-spacing:.29em;
+  color:var(--gold); margin-top:5px; white-space:nowrap;
+}
+.signature-page .wordmark-ornament{
+  font-family:Georgia,serif; font-size:10px; letter-spacing:.13em; color:var(--gold);
+  line-height:1; margin-top:5px; white-space:nowrap;
+}
+.signature-page .signature-header .brand.victorian-wordmark:before,
+.signature-page .signature-header .brand.victorian-wordmark:after{
+  content:""; position:absolute; top:50%; width:23px; height:1px; background:linear-gradient(90deg,transparent,var(--gold));
+}
+.signature-page .signature-header .brand.victorian-wordmark:before{right:100%}
+.signature-page .signature-header .brand.victorian-wordmark:after{left:100%;transform:scaleX(-1)}
+.signature-page .footer-victorian-mark{
+  display:flex; flex-direction:column; align-items:center; gap:3px; padding:23px 0 17px;
+  color:var(--gold-light); text-align:center;
+}
+.signature-page .footer-victorian-mark strong{
+  font:600 29px/.98 'Cormorant Garamond',Georgia,serif; letter-spacing:.13em;
+}
+.signature-page .footer-victorian-mark small{font:9px 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;color:var(--gold)}
+.signature-page .footer-victorian-mark span{font:18px Georgia,serif;color:var(--gold)}
+@media(max-width:760px){
+ .signature-page .signature-header .brand.victorian-wordmark{padding:5px 3px}
+ .signature-page .wordmark-crown{font-size:15px}
+ .signature-page .wordmark-name{font-size:clamp(19px,5.2vw,28px);letter-spacing:.075em}
+ .signature-page .wordmark-subtitle{font-size:7px;letter-spacing:.2em;margin-top:4px}
+ .signature-page .wordmark-ornament{font-size:8px;margin-top:3px}
+ .signature-page .signature-header .brand.victorian-wordmark:before,
+ .signature-page .signature-header .brand.victorian-wordmark:after{width:8px}
+ .signature-page .footer-victorian-mark strong{font-size:24px}
+}
+@media(max-width:380px){
+ .signature-page .wordmark-name{font-size:18px;letter-spacing:.045em}
+ .signature-page .wordmark-subtitle{font-size:6px;letter-spacing:.14em}
+ .signature-page .wordmark-ornament{font-size:7px}
+}
