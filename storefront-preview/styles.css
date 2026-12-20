@@ -548,3 +548,235 @@ body,button,input,select,textarea{font-family:var(--body-font),sans-serif}
  .signature-page .signature-footer:before{left:10px;font-size:30px}
  .signature-page .signature-footer:after{right:10px;font-size:30px}
 }
+
+/* MISS VELVORIA — Victorian maison elevation, warm true-metal gold */
+.signature-page{
+ --gold-metal:#c9a34e;
+ --gold-light-metal:#f1d98d;
+ --gold-dark-metal:#76501f;
+ --gold-foil:linear-gradient(112deg,#76501f 0%,#b88935 14%,#f0d78d 29%,#fff0b5 39%,#bd913e 53%,#f4df9b 69%,#956b28 84%,#dfbd68 100%);
+ --wine-velvet:#3b0c17;
+ --ivory-velvet:#f8f0e2;
+}
+.signature-page .announcement{
+ background:linear-gradient(90deg,#260910,#4a0e18 48%,#260910);
+ border-bottom:1px solid #a77c36;
+ color:#f4e4bd; letter-spacing:.19em;
+ box-shadow:inset 0 -1px 0 rgba(255,232,170,.12);
+}
+.signature-page .signature-header{
+ background:linear-gradient(180deg,#fffaf0 0%,#f5ead8 100%);
+ border-bottom:1px solid #c9a34e;
+ box-shadow:0 5px 22px rgba(54,20,20,.07);
+}
+.signature-page .signature-header:after{
+ content:"";position:absolute;left:5%;right:5%;bottom:0;height:2px;
+ background:var(--gold-foil);opacity:.9;
+}
+.signature-page .wordmark-name{
+ color:#4a0e18;
+ letter-spacing:.12em;
+ text-shadow:0 1px 0 #fff8e9,0 2px 1px rgba(77,43,15,.12);
+}
+.signature-page .wordmark-crown,
+.signature-page .wordmark-subtitle,
+.signature-page .wordmark-ornament:after,
+.signature-page .footer-victorian-mark span,
+.signature-page .footer-victorian-mark small{
+ background:var(--gold-foil);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.signature-page .wordmark-ornament:before,
+.signature-page .signature-header .brand.victorian-wordmark:before,
+.signature-page .signature-header .brand.victorian-wordmark:after{
+ background:var(--gold-foil);
+ box-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 0 rgba(120,78,26,.12);
+}
+.signature-page .signature-hero{
+ background:#260b12;
+ box-shadow:inset 0 0 0 1px rgba(220,183,99,.42);
+}
+.signature-page .signature-hero:after{
+ content:"";position:absolute;z-index:2;inset:16px;
+ border:1px solid rgba(224,190,117,.72);
+ box-shadow:inset 0 0 0 1px rgba(255,243,206,.12);
+ pointer-events:none;
+}
+.signature-page .signature-hero:before{
+ content:"❦";position:absolute;z-index:3;top:19px;left:50%;
+ transform:translateX(-50%);font:22px Georgia,serif;
+ background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ text-shadow:0 1px 7px rgba(20,7,9,.55);pointer-events:none;
+}
+.signature-page .signature-hero-copy:before{
+ content:"❧  ❦  ❧";font-size:32px;letter-spacing:.3em;
+ background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ text-shadow:0 2px 8px rgba(20,7,9,.45);
+}
+.signature-page .signature-hero-copy .eyebrow{letter-spacing:.27em;color:#f0d99b}
+.signature-page .signature-cta{
+ border:1px solid #e1c174;
+ box-shadow:inset 0 0 0 1px rgba(255,242,197,.15),0 5px 16px rgba(15,5,8,.2);
+ letter-spacing:.16em;
+}
+.signature-page .signature-cta:hover{background:var(--gold-foil);color:#2d1018}
+.signature-page .signature-categories{
+ background:linear-gradient(180deg,#f8f0e2,#f1e4d1);
+ border-top:1px solid #e0c994;border-bottom:1px solid #d8c18f;
+ position:relative;
+}
+.signature-page .signature-categories:before,
+.signature-page .signature-categories:after{
+ content:"❧";position:absolute;top:50%;transform:translateY(-50%);
+ font:24px Georgia,serif;background:var(--gold-foil);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.signature-page .signature-categories:before{left:18px}
+.signature-page .signature-categories:after{right:18px;transform:translateY(-50%) scaleX(-1)}
+.signature-page .signature-category img,
+.signature-page .signature-category .category-placeholder{
+ border:1px solid #c49a48;background:#fffaf0;
+ box-shadow:0 0 0 3px #f8f0e2,0 0 0 4px rgba(185,139,55,.55),0 5px 15px rgba(71,34,22,.1);
+}
+.signature-page .signature-category.active img,
+.signature-page .signature-category.active .category-placeholder{
+ box-shadow:0 0 0 3px #f8f0e2,0 0 0 5px #c9a34e,0 7px 18px rgba(71,34,22,.16);
+}
+.signature-page .signature-category.active span{color:#4a0e18}
+.signature-page .signature-featured{
+ background:linear-gradient(180deg,#f8f0e2 0%,#f3e8d8 100%);
+ border-bottom:1px solid #d9c18e;
+ position:relative;
+}
+.signature-page .signature-section-head{
+ position:relative;padding-bottom:15px;border-bottom:1px solid rgba(178,137,62,.42);
+}
+.signature-page .signature-section-head:after{
+ content:"❦";position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);
+ padding:0 12px;background:#f5ead8;font:18px Georgia,serif;
+ background-image:var(--gold-foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.signature-page .signature-section-head h2,
+.signature-page .signature-collection .section-heading h2{
+ color:#4a0e18;text-shadow:0 1px 0 rgba(255,255,255,.65);
+}
+.signature-page .signature-mini-product .mini-photo{
+ border:1px solid #c9a34e;padding:5px;background:#fffaf0;
+ box-shadow:0 5px 17px rgba(57,24,19,.1);
+}
+.signature-page .signature-mini-product .mini-photo:after{
+ content:"";position:absolute;inset:5px;border:1px solid rgba(241,217,141,.8);pointer-events:none;
+}
+.signature-page .signature-mini-product .mini-name{
+ color:#4a0e18;font-size:19px;letter-spacing:.015em;
+}
+.signature-page .signature-collection{
+ background:linear-gradient(180deg,#f2e5d2 0%,#f8f0e2 100%);
+ border-top:1px solid #c9a34e;
+ position:relative;
+}
+.signature-page .signature-collection:before,
+.signature-page .signature-collection:after{
+ content:"❧";position:absolute;top:24px;font:30px Georgia,serif;
+ background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ opacity:.85;
+}
+.signature-page .signature-collection:before{left:5%}
+.signature-page .signature-collection:after{right:5%;transform:scaleX(-1)}
+.signature-page .signature-collection .section-heading{
+ text-align:center;padding-bottom:20px;position:relative;
+}
+.signature-page .signature-collection .section-heading:before{
+ content:"";display:block;width:min(360px,65%);height:1px;margin:0 auto 14px;
+ background:var(--gold-foil);
+}
+.signature-page .signature-collection .section-heading:after{
+ content:"❧  ❦  ❧";display:block;width:max-content;margin:12px auto 0;
+ font:22px/1 Georgia,serif;letter-spacing:.24em;
+ background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.signature-page .signature-filter{
+ border:1px solid #c9a34e;background:rgba(255,250,240,.8);color:#674b30;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.signature-page .signature-filter.active{
+ background:linear-gradient(120deg,#76501f,#c49a45 25%,#f0d78d 50%,#9a702c 78%,#d9b65e);
+ color:#2b1112;border-color:#9b702e;font-weight:600;
+}
+.signature-page .signature-collection .product-card{
+ background:linear-gradient(145deg,#fffaf0,#f4e9d8);
+ border:1px solid rgba(185,139,55,.5);
+ padding:8px;
+ box-shadow:0 5px 18px rgba(58,24,20,.07);
+ transition:transform .3s,box-shadow .3s;
+}
+.signature-page .signature-collection .product-card:hover{
+ transform:translateY(-5px);box-shadow:0 13px 27px rgba(58,24,20,.14);
+}
+.signature-page .signature-collection .product-photo{
+ border:1px solid rgba(201,163,78,.48);background:#eee0ca;
+}
+.signature-page .signature-collection .product-name{color:#4a0e18;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px}
+.signature-page .signature-collection .product-price{color:#76501f}
+.signature-page .signature-collection .product-actions button{
+ border-color:#b78b3d;color:#4a0e18;background:#fffaf0;
+}
+.signature-page .signature-collection .product-actions button.primary{
+ background:linear-gradient(110deg,#4a0e18,#681d2a);color:#fff7e8;border-color:#9e7738;
+}
+.signature-page .signature-service-strip{
+ background:linear-gradient(180deg,#fffaf0,#f0e3d0);
+ border-top:1px solid #c9a34e;border-bottom:1px solid #c9a34e;
+}
+.signature-page .signature-service-strip>div{color:#4a0e18;font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;letter-spacing:.025em}
+.signature-page .signature-service-strip span{
+ background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ font-size:23px;
+}
+.signature-page .signature-footer{
+ background:radial-gradient(ellipse at 50% 0%,#63202b 0%,#3b0c17 56%,#23080f 100%);
+ border-top:3px double #b88c3d;
+ text-align:center;padding-top:42px;
+}
+.signature-page .signature-footer:before,
+.signature-page .signature-footer:after{
+ top:18px;font-size:48px;opacity:1;
+ background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.signature-page .signature-footer-line{
+ color:#f0dfb7;letter-spacing:.17em;text-align:center;
+}
+.signature-page .signature-footer-line a{color:#e5c77c;border-bottom:1px solid #b88c3d;padding-bottom:3px}
+.signature-page .footer-victorian-mark{padding:24px 0 20px}
+.signature-page .footer-victorian-mark strong{
+ font-size:clamp(27px,4vw,38px);letter-spacing:.17em;color:#f4e2b4;
+ text-shadow:0 2px 3px rgba(0,0,0,.35);
+}
+.signature-page .footer-bottom{
+ border-top:1px solid rgba(219,184,105,.35);color:#d8c69e;
+ justify-content:center;letter-spacing:.16em;padding-top:16px;
+}
+.signature-page .signature-contact{
+ border:1px solid #e5c77c;border-radius:2px;
+ background:linear-gradient(110deg,#3b0c17,#64202b);
+ box-shadow:0 5px 20px rgba(37,8,15,.24),inset 0 0 0 1px rgba(255,239,190,.12);
+ letter-spacing:.08em;
+}
+@media(max-width:760px){
+ .signature-page .signature-hero:after{inset:9px}
+ .signature-page .signature-hero:before{top:10px;font-size:18px}
+ .signature-page .signature-hero-copy:before{font-size:25px}
+ .signature-page .signature-categories:before{left:5px;font-size:17px}
+ .signature-page .signature-categories:after{right:5px;font-size:17px}
+ .signature-page .signature-collection:before{left:10px;top:13px;font-size:20px}
+ .signature-page .signature-collection:after{right:10px;top:13px;font-size:20px}
+ .signature-page .signature-collection .section-heading{padding-top:15px}
+ .signature-page .signature-collection .product-card{padding:5px}
+ .signature-page .signature-footer:before,.signature-page .signature-footer:after{font-size:30px;top:12px}
+ .signature-page .signature-footer{padding-top:38px}
+ .signature-page .signature-service-strip{padding:22px 8%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .signature-page .signature-mini-product .mini-photo,
+ .signature-page .signature-collection .product-card{transition:transform .35s ease,box-shadow .35s ease}
+}
