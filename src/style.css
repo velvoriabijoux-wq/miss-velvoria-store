@@ -695,3 +695,102 @@ button{cursor:pointer}
     padding-top:0;
   }
 }
+
+
+/* Restored admin and checkout styles */
+
+.product-dialog{position:relative;width:min(460px,calc(100% - 32px));max-height:90vh;padding:36px;border:1px solid var(--gold);background:var(--ivory);color:var(--ink);text-align:center}
+.product-dialog::backdrop{background:rgba(26,16,17,.55)}
+.product-dialog h2{margin:8px 0 18px;color:var(--bordeaux);font:500 30px 'Playfair Display',Georgia,serif}
+
+
+
+/* Private administration */
+.bag-button{position:absolute;left:5%;top:24px;border:1px solid var(--gold);background:transparent;color:var(--bordeaux);padding:10px 15px;font-size:11px;letter-spacing:.04em}
+.bag-button span{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:5px;border-radius:50%;background:var(--bordeaux);color:var(--ivory)}
+.add-to-bag{display:inline-flex;justify-content:center;align-items:center;min-height:38px;margin-top:8px;padding:8px 13px;border:1px solid var(--bordeaux);border-radius:22px;background:var(--bordeaux);color:var(--ivory);font-size:11px}
+.add-to-bag:disabled{opacity:.45;cursor:not-allowed}
+
+.checkout-dialog{position:relative;width:min(560px,calc(100% - 24px));max-height:92vh;overflow:auto;padding:30px;border:1px solid var(--gold);background:var(--ivory);color:var(--ink)}
+.checkout-dialog::backdrop{background:rgba(26,16,17,.6)}
+.checkout-dialog h2,.order-success h2{margin:8px 0 18px;color:var(--bordeaux);font:500 29px 'Playfair Display',Georgia,serif}
+.checkout-items{display:grid;gap:10px}
+.checkout-line{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(201,168,106,.5);font-size:13px}
+.checkout-line button{border:0;background:transparent;color:var(--bordeaux);font-size:11px;text-decoration:underline}
+.checkout-total{display:flex;justify-content:space-between;margin:18px 0;font-weight:600}
+.checkout-form,.admin-form{display:grid;gap:13px}
+.checkout-form label,.admin-form label,.admin-fields label{display:grid;gap:6px;color:#4a3f3a;font-size:12px}
+.checkout-form input,.checkout-form select,.checkout-form textarea,.admin-form input,.admin-fields input,.admin-fields textarea{width:100%;min-height:42px;padding:10px 12px;border:1px solid rgba(139,112,77,.5);border-radius:5px;background:#fffdfa;color:#211d1b;font:inherit;font-size:14px}
+.checkout-form textarea,.admin-fields textarea{resize:vertical}
+.checkout-submit{width:100%;margin-top:5px}
+.checkout-note{color:#6c625c;font-size:11px;text-align:center}
+.order-success{text-align:center;padding:20px 0}
+.order-success>strong{display:block;margin:20px 0;color:var(--bordeaux)}
+.admin-entry{margin-top:10px;color:#81766c;font-size:9px;text-decoration:underline}
+
+.admin-shell{width:min(1080px,calc(100% - 34px));min-height:100vh;margin:0 auto;padding:24px 0 60px}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 22px;border-bottom:1px solid rgba(201,168,106,.65)}
+.admin-head>div{display:flex;align-items:center;gap:16px}
+.admin-brand{color:var(--bordeaux);font:600 17px 'Playfair Display',Georgia,serif;letter-spacing:.12em}
+.admin-back,.admin-quiet{color:#655b55;font-size:12px}
+.admin-quiet{border:0;background:transparent;text-decoration:underline}
+.admin-auth{width:min(460px,100%);margin:8vh auto;padding:32px;border:1px solid rgba(201,168,106,.7);background:rgba(255,255,255,.65)}
+.admin-kicker,.eyebrow{margin:0 0 10px;color:#987b4d;font-size:10px;letter-spacing:.18em}
+.admin-auth h1,.admin-welcome h1{margin:0 0 12px;color:var(--bordeaux);font:500 clamp(28px,4vw,38px)/1.2 'Playfair Display',Georgia,serif}
+.admin-muted{color:#756b64;font-size:13px;line-height:1.7}
+.admin-form{margin-top:24px}
+.admin-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 20px;border:1px solid var(--bordeaux);border-radius:3px;background:var(--bordeaux);color:#fff;font-size:12px;letter-spacing:.04em}
+.admin-primary:disabled{opacity:.55;cursor:wait}
+.admin-message{min-height:18px;margin:8px 0 0;color:#42634d;font-size:12px}
+.admin-message.is-error{color:#a12b35}
+.admin-welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:32px 0 24px}
+.admin-tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid rgba(201,168,106,.55)}
+.admin-tabs button{padding:12px 18px;border:0;border-bottom:2px solid transparent;background:transparent;color:#625850;font-size:13px}
+.admin-tabs button.is-active{border-bottom-color:var(--bordeaux);color:var(--bordeaux);font-weight:600}
+.admin-summary{display:flex;align-items:baseline;gap:10px;margin:12px 0 18px;color:#756b64;font-size:12px}
+.admin-summary strong{color:var(--bordeaux);font:500 28px 'Playfair Display',Georgia,serif}
+.admin-product-list,.admin-orders{display:grid;gap:10px}
+.admin-product,.admin-order{padding:15px;border:1px solid rgba(201,168,106,.55);background:rgba(255,255,255,.7)}
+.admin-product{display:flex;align-items:center;gap:14px}
+.admin-product>img{width:62px;height:72px;object-fit:cover;background:#eee8df}
+.admin-product-info{display:grid;flex:1;gap:5px;min-width:0}
+.admin-product-info strong{color:var(--bordeaux);font:500 16px 'Playfair Display',Georgia,serif}
+.admin-product-info span,.admin-product-info small{color:#6e655e;font-size:11px}
+.admin-secondary{padding:9px 13px;border:1px solid rgba(139,112,77,.6);background:transparent;color:var(--bordeaux);font-size:11px}
+.admin-editor{padding:18px;border:1px solid rgba(201,168,106,.6);background:rgba(255,255,255,.55)}
+.admin-editor-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.admin-editor h2{margin:0;color:var(--bordeaux);font:500 25px 'Playfair Display',Georgia,serif}
+.admin-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.admin-wide{grid-column:1/-1}
+.admin-fields small{color:#81766c;font-size:10px}
+.admin-check{display:flex!important;align-items:center;grid-template-columns:auto 1fr!important}
+.admin-check input{width:17px;min-height:17px}
+.admin-order-head,.admin-order-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-order-head strong{color:var(--bordeaux);font:500 17px 'Playfair Display',Georgia,serif}
+.admin-order-head span,.admin-order-customer small{color:#756b64;font-size:11px}
+.admin-order-customer{display:grid;gap:5px;margin:13px 0;color:#554b45;font-size:12px}
+.admin-order-customer strong{font-size:14px}
+.admin-order-customer a{color:var(--bordeaux);text-decoration:underline}
+.admin-order ul{padding:10px 0;margin:0;list-style:none;border-top:1px solid rgba(201,168,106,.4);border-bottom:1px solid rgba(201,168,106,.4)}
+.admin-order li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:12px}
+.admin-order-foot{padding-top:12px}
+.admin-order-foot>strong{color:var(--bordeaux)}
+.admin-order-foot select{max-width:190px;padding:8px;border:1px solid rgba(139,112,77,.6);background:#fffdfa;color:#3b302c}
+.admin-empty,.admin-loading{padding:30px;color:#756b64;text-align:center;font-size:13px}
+.bag-button{top:8px;left:10px;padding:7px 10px;font-size:9px}
+.checkout-dialog{padding:24px 18px}
+.checkout-line{grid-template-columns:1fr auto}
+.checkout-line button{grid-column:1/-1;justify-self:start}
+.admin-shell{width:calc(100% - 24px);padding-top:12px}
+.admin-head>div{gap:10px}
+.admin-brand{font-size:14px}
+.admin-back,.admin-quiet{font-size:10px}
+.admin-auth{margin:5vh auto;padding:22px}
+.admin-welcome{align-items:flex-start;flex-direction:column;padding:25px 0 20px}
+.admin-fields{grid-template-columns:1fr}
+.admin-wide{grid-column:auto}
+.admin-product{gap:9px;padding:10px}
+.admin-product>img{width:48px;height:58px}
+.admin-product-info strong{font-size:13px}
+.admin-secondary{padding:8px}
+.admin-order-foot select{max-width:155px}
