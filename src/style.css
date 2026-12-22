@@ -401,3 +401,170 @@ button{cursor:pointer}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Editorial maison treatment */
+.site-header{
+  min-height:188px;
+  flex-direction:column;
+  gap:13px;
+  padding:24px 5% 18px;
+}
+.site-header:before{left:9%;top:43%;font-size:25px}
+.site-header:after{right:9%;top:43%;font-size:25px}
+.brand-lockup{width:min(440px,48vw);height:112px}
+.main-nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:clamp(20px,4vw,52px);
+}
+.main-nav a{
+  color:var(--bordeaux);
+  font-size:9px;
+  font-weight:500;
+  letter-spacing:.2em;
+  transition:color .2s ease;
+}
+.main-nav a:hover{color:#9A6B35}
+.hero{width:min(1190px,calc(100% - 88px));gap:clamp(46px,7vw,100px);padding-top:78px;padding-bottom:94px}
+.hero-photo-wrap{padding:15px;box-shadow:0 28px 70px rgba(67,35,23,.14),inset 0 0 0 4px rgba(255,255,255,.52)}
+.hero-photo{aspect-ratio:1.02/1}
+.hero-copy{padding:26px 0 26px 14px}
+.hero-kicker,.section-kicker{
+  margin:0 0 18px;
+  color:#987544;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.25em;
+  line-height:1.8;
+}
+.hero-kicker span{padding:0 7px;color:var(--gold)}
+.hero-copy:before{display:none}
+.hero h1{font-size:clamp(52px,5.6vw,78px);line-height:.88;letter-spacing:.025em}
+.hero-description{max-width:365px;font-size:13px;line-height:2.05}
+.discover-button{gap:15px;min-width:232px;letter-spacing:.16em}
+.discover-button span{font-size:14px;color:var(--gold-soft)}
+.hero-signature{
+  margin:22px 0 0;
+  color:#9B8668;
+  font:italic 17px var(--serif);
+  letter-spacing:.035em;
+}
+.signature{padding-top:6px;padding-bottom:92px}
+.signature:before{margin-bottom:31px}
+.signature .section-kicker{margin-bottom:7px}
+.signature h2{font-size:clamp(39px,4vw,54px)}
+.signature h2:after{width:90px;margin-top:17px}
+.section-subtitle{margin:14px 0 42px;font-size:18px}
+.product-grid{width:min(1140px,100%);gap:clamp(17px,2.4vw,30px)}
+.product-card{padding:12px 12px 22px;border-color:rgba(201,168,106,.65);background:rgba(255,255,255,.84)}
+.product-image{aspect-ratio:.78/1;background:#F1E8DA}
+.product-image:after{inset:8px;border-color:rgba(201,168,106,.5)}
+.product-name{font-size:23px;padding-top:19px}
+.product-discover{
+  display:block;
+  margin-top:10px;
+  color:#9B8057;
+  font-size:8px;
+  letter-spacing:.17em;
+}
+.product-discover span{padding-left:5px;font-size:11px}
+.maison-section{
+  position:relative;
+  overflow:hidden;
+  padding:78px 24px 82px;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(113,44,52,.3),transparent 52%),
+    linear-gradient(135deg,#3A0A13 0%,#54131F 50%,#2D080F 100%);
+  color:var(--ivory);
+  text-align:center;
+  border-top:1px solid var(--gold);
+  border-bottom:1px solid var(--gold);
+}
+.maison-section:before,.maison-section:after{
+  content:"";
+  position:absolute;
+  top:22px;bottom:22px;
+  width:min(28%,260px);
+  border-top:1px solid rgba(201,168,106,.3);
+  border-bottom:1px solid rgba(201,168,106,.3);
+  pointer-events:none;
+}
+.maison-section:before{left:22px;border-left:1px solid rgba(201,168,106,.3)}
+.maison-section:after{right:22px;border-right:1px solid rgba(201,168,106,.3)}
+.maison-ornament{margin-bottom:13px;color:var(--gold);font:30px var(--serif)}
+.maison-section .section-kicker{color:var(--gold-soft);margin-bottom:14px}
+.maison-section h2{
+  margin:0 auto 20px;
+  color:#FBF2E5;
+  font:500 clamp(42px,5vw,64px)/.98 var(--serif);
+  letter-spacing:.015em;
+}
+.maison-copy{
+  max-width:570px;
+  margin:0 auto;
+  color:rgba(245,234,216,.82);
+  font-size:12px;
+  line-height:2.15;
+  letter-spacing:.035em;
+}
+.maison-rule{display:block;width:68px;height:1px;margin:27px auto 17px;background:var(--gold)}
+.maison-motto{margin:0;color:var(--gold-soft);font:500 10px 'DM Sans',sans-serif;letter-spacing:.25em}
+.experience-section{
+  width:min(1080px,calc(100% - 56px));
+  margin:0 auto;
+  padding:55px 0 58px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.experience-item{padding:7px 18px;text-align:center}
+.experience-item+.experience-item{border-left:1px solid var(--line)}
+.experience-symbol{color:#A98750;font:26px var(--serif)}
+.experience-title{margin:12px 0 7px;color:var(--bordeaux);font-size:9px;font-weight:600;letter-spacing:.17em}
+.experience-copy{margin:0;color:var(--muted);font:italic 16px var(--serif)}
+.site-footer{min-height:260px;padding:38px 20px 31px}
+.site-footer:before{margin-bottom:17px}
+.footer-logo{width:60px;height:60px}
+.footer-name{margin:15px 0 2px;font:600 17px var(--serif);letter-spacing:.24em}
+.footer-subtitle{margin:0;color:var(--gold-soft);font-size:8px;letter-spacing:.28em}
+.footer-motto{margin:18px 0 17px;color:rgba(245,234,216,.8);font:italic 15px var(--serif);letter-spacing:.08em}
+.copyright{font-size:8px;letter-spacing:.15em}
+@media(max-width:760px){
+  .site-header{min-height:145px;gap:8px;padding:25px 10px 14px}
+  .site-header:before,.site-header:after{top:34%;font-size:17px}
+  .brand-lockup{width:min(330px,74vw);height:82px}
+  .main-nav{gap:17px}
+  .main-nav a{font-size:7px;letter-spacing:.14em}
+  .hero{width:calc(100% - 34px);gap:25px;padding:34px 0 58px}
+  .hero-photo-wrap{padding:9px}
+  .hero-photo{aspect-ratio:1.08/1}
+  .hero-copy{padding:3px 5px 0}
+  .hero-kicker{font-size:7px;letter-spacing:.18em;margin-bottom:13px}
+  .hero h1{font-size:clamp(49px,13vw,66px);line-height:.88}
+  .hero-description{font-size:12px;line-height:1.9}
+  .hero-signature{margin-top:17px;font-size:16px}
+  .signature{padding:0 13px 57px}
+  .signature:before{margin-bottom:22px}
+  .signature .section-kicker{font-size:8px;margin-bottom:7px}
+  .signature h2{font-size:34px;letter-spacing:.055em}
+  .section-subtitle{margin:12px 0 26px;font-size:16px}
+  .product-grid{gap:12px}
+  .product-card{padding:7px 7px 14px}
+  .product-image{aspect-ratio:.76/1}
+  .product-image:after{inset:5px}
+  .product-name{padding-top:13px;font-size:18px;line-height:1.05}
+  .product-discover{margin-top:8px;font-size:7px;letter-spacing:.12em}
+  .maison-section{padding:58px 25px 61px}
+  .maison-section:before,.maison-section:after{top:12px;bottom:12px;width:18%}
+  .maison-section:before{left:10px}
+  .maison-section:after{right:10px}
+  .maison-section h2{font-size:43px}
+  .maison-copy{font-size:11px;line-height:2}
+  .experience-section{width:calc(100% - 28px);grid-template-columns:1fr;gap:0;padding:25px 0 31px}
+  .experience-item{padding:17px 12px}
+  .experience-item+.experience-item{border-left:0;border-top:1px solid var(--line)}
+  .experience-title{margin:8px 0 4px}
+  .site-footer{min-height:230px;padding:30px 15px}
+}
