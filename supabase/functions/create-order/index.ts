@@ -2,12 +2,12 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const staticOrigins=["https://miss-velvoria-preview.vercel.app",
   "https://miss-velvoria-preview-dshanous-9603.vercel.app","https://miss-velvoria-preview-dshanous-9603.vercel.app","https://miss-velvoria-preview-e3gj8xo9s-dshanous-9603.vercel.app","https://miss-velvoria-preview-git-storefront-final-dshanous-9603.vercel.app","https://miss-velvoria-preview-l51u8vrq2-dshanous-9603.vercel.app"];
 const allowedOrigins=new Set([...staticOrigins,...(Deno.env.get("STORE_ALLOWED_ORIGINS")??"").split(",").map(v=>v.trim()).filter(Boolean),Deno.env.get("STORE_ALLOWED_ORIGIN")??""].filter(Boolean));
-const headersFor=(origin:string)=>({"Access-Control-Allow-Origin":allowedOrigins.has(origin)?origin:"null","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"});
+const headersFor=(origin:string)=>({"Access-Control-Allow-Origin":!origin?"*":allowedOrigins.has(origin)?origin:"null","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"});
 const json=(body:unknown,status=200,origin="")=>new Response(JSON.stringify(body),{status,headers:{...headersFor(origin),"Content-Type":"application/json"}});
 const text=(v:unknown,max:number)=>typeof v==="string"?v.trim().slice(0,max):"";
 Deno.serve(async(req)=>{
  const origin=req.headers.get("origin")??"";
- if(req.method==="OPTIONS"){if(!allowedOrigins.has(origin))return new Response("Origin not allowed",{status:403,headers:headersFor(origin)});return new Response("ok",{headers:headersFor(origin)})}
+ if(req.method==="OPTIONS"){if(origin&&!allowedOrigins.has(origin))return new Response("Origin not allowed",{status:403,headers:headersFor(origin)});return new Response("ok",{headers:headersFor(origin)})}
  if(req.method!=="POST")return json({error:"Method not allowed"},405,origin);
  if(!allowedOrigins.has(origin))return json({error:"Origin not allowed"},403,origin);
  if(Number(req.headers.get("content-length")??"0")>16000)return json({error:"Request too large"},413,origin);
