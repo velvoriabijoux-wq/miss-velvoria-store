@@ -662,3 +662,36 @@ button{cursor:pointer}
   .hero-copy:after{margin-top:18px;font-size:20px}
   .maison-section:before,.maison-section:after{top:14px;bottom:14px;width:17%;border-radius:0}
 }
+
+
+/* Hero composition refinement: give the jewellery photograph more room */
+.hero{
+  grid-template-columns:1.12fr .88fr;
+  align-items:start;
+  gap:clamp(38px,5.5vw,78px);
+}
+.hero-photo-wrap{
+  width:100%;
+}
+.hero-photo{
+  aspect-ratio:1.32/1;
+  object-fit:cover;
+  object-position:center 52%;
+}
+.hero-copy{
+  align-self:start;
+  padding-top:clamp(10px,1.5vw,22px);
+}
+@media(max-width:760px){
+  .hero{
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+  .hero-photo{
+    aspect-ratio:1.28/1;
+    object-position:center 52%;
+  }
+  .hero-copy{
+    padding-top:0;
+  }
+}
