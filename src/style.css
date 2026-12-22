@@ -568,3 +568,97 @@ button{cursor:pointer}
   .experience-title{margin:8px 0 4px}
   .site-footer{min-height:230px;padding:30px 15px}
 }
+
+
+/* Victorian refinement — restrained acanthus and engraved scrollwork */
+.site-header:before,.site-header:after{
+  content:"❦";
+  top:43%;
+  color:#B18A4C;
+  font-family:Georgia,serif;
+  font-size:36px;
+  line-height:1;
+  opacity:.82;
+  text-shadow:0 1px 0 rgba(255,255,255,.7);
+}
+.site-header:before{left:8.5%;transform:translateY(-50%) rotate(-28deg)}
+.site-header:after{right:8.5%;transform:translateY(-50%) scaleX(-1) rotate(-28deg)}
+.hero-photo-wrap{
+  border:1px solid #B9965C;
+  background:linear-gradient(135deg,#fffdf8 0%,#e9d9bd 48%,#fffaf0 100%);
+  box-shadow:0 24px 58px rgba(57,24,18,.16),inset 0 0 0 5px rgba(255,255,255,.62);
+}
+.hero-photo-wrap:before,.hero-photo-wrap:after{
+  width:58px;height:58px;
+  border-color:#B18A4C;
+  opacity:.95;
+}
+.hero-photo-wrap:before{top:4px;left:4px;border-width:1px 0 0 1px}
+.hero-photo-wrap:after{right:4px;bottom:4px;border-width:0 1px 1px 0}
+.hero-photo{
+  filter:sepia(.08) saturate(.88) contrast(1.04);
+}
+.hero-copy:after{
+  content:"❧  ❦  ❧";
+  display:block;
+  margin:25px auto 0;
+  color:#B18A4C;
+  font:24px/1 Georgia,serif;
+  letter-spacing:.12em;
+  opacity:.82;
+}
+.hero-kicker:before,.hero-kicker:after{
+  content:"—";
+  color:#B18A4C;
+  padding:0 9px;
+}
+.signature:before{
+  height:2px;
+  background:linear-gradient(90deg,transparent,#B18A4C 18%,#D7C29A 50%,#B18A4C 82%,transparent);
+}
+.signature h2:after{
+  width:116px;
+  height:9px;
+  background:linear-gradient(90deg,transparent,#B18A4C 22%,#B18A4C 78%,transparent);
+  clip-path:polygon(0 45%,35% 45%,43% 0,50% 45%,57% 0,65% 45%,100% 45%,100% 60%,65% 60%,57% 100%,50% 60%,43% 100%,35% 60%,0 60%);
+}
+.maison-ornament{
+  font-size:0;
+  line-height:1;
+}
+.maison-ornament:before{
+  content:"❧  ❦  ❧";
+  color:#D5B77D;
+  font:31px/1 Georgia,serif;
+  letter-spacing:.1em;
+}
+.maison-section:before,.maison-section:after{
+  border-color:rgba(201,168,106,.48);
+}
+.maison-section:before{
+  border-left:1px solid rgba(201,168,106,.48);
+  border-radius:42px 0 0 42px;
+}
+.maison-section:after{
+  border-right:1px solid rgba(201,168,106,.48);
+  border-radius:0 42px 42px 0;
+}
+.site-footer:before{
+  content:"❧  ❦  ❧";
+  font:23px/1 Georgia,serif;
+  letter-spacing:.18em;
+}
+.experience-symbol{font-size:0}
+.experience-symbol:before{
+  content:"❦";
+  color:#A98750;
+  font:25px/1 Georgia,serif;
+}
+@media(max-width:760px){
+  .site-header:before,.site-header:after{top:33%;font-size:23px}
+  .site-header:before{left:4%}
+  .site-header:after{right:4%}
+  .hero-photo-wrap:before,.hero-photo-wrap:after{width:38px;height:38px}
+  .hero-copy:after{margin-top:18px;font-size:20px}
+  .maison-section:before,.maison-section:after{top:14px;bottom:14px;width:17%;border-radius:0}
+}
