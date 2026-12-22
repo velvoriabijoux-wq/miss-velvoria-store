@@ -39,7 +39,7 @@ function render() {
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-photo-wrap">
-          <img class="hero-photo" src="/images/hero-parure.webp" alt="Parure de perles et pierres bordeaux sur soie champagne">
+          <img class="hero-photo" src="/images/hero-victorian.jpg" alt="Parure de perles et pierres bordeaux sur soie champagne">
         </div>
         <div class="hero-copy">
           <p class="hero-kicker">MISS VELVORIA <span>—</span> MAISON DE JOAILLERIE</p>
