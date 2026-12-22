@@ -13,12 +13,8 @@ const featured = [
 
 const app = document.querySelector("#app");
 let products = [];
-let musicPlaying = false;
 
 const money = (value) => new Intl.NumberFormat("fr-DZ").format(value) + " DZD";
-const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-})[char]);
 
 function productFor(item) {
   return products.find((p) =>
@@ -31,75 +27,88 @@ function render() {
   app.innerHTML = `
     <div class="topbar"><p>Livraison 69 Wilayas <span>•</span> Livraison gratuite dès 10 000 DZD</p></div>
     <header class="site-header">
-      <button class="music-button" id="music-toggle" type="button" aria-pressed="false">
-        <span class="music-icon" aria-hidden="true">♫</span><span id="music-label">Now Playing Classical</span>
-      </button>
       <a class="brand-lockup" href="/" aria-label="MISS VELVORIA — Maison de Joaillerie">
         <img class="header-logo" src="/images/miss-velvoria-wordmark.webp" alt="MISS VELVORIA">
       </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#collection">LA COLLECTION</a>
+        <a href="#maison">LA MAISON</a>
+        <a href="#services">L'EXPÉRIENCE</a>
+      </nav>
     </header>
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-photo-wrap"><img class="hero-photo" src="/images/hero-parure.webp" alt="Parure de perles et pierres bordeaux sur soie champagne"></div>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="/images/hero-parure.webp" alt="Parure de perles et pierres bordeaux sur soie champagne">
+        </div>
         <div class="hero-copy">
-          <h1 id="hero-title">L'ÉLÉGANCE EN SILENCE</h1>
-          <p class="hero-description">Des accessoires élégants, sélectionnés pour leur qualité et leur finition.</p>
-          <a class="discover-button" href="#collection">DÉCOUVRIR</a>
+          <p class="hero-kicker">MISS VELVORIA <span>—</span> MAISON DE JOAILLERIE</p>
+          <h1 id="hero-title">L'ÉLÉGANCE<br>EN SILENCE</h1>
+          <p class="hero-description">Une allure précieuse. Des détails qui ne passent jamais inaperçus.</p>
+          <a class="discover-button" href="#collection">DÉCOUVRIR LA COLLECTION <span aria-hidden="true">↗</span></a>
+          <p class="hero-signature">L'art du détail, tout simplement.</p>
         </div>
       </section>
+
       <section class="signature" id="collection" aria-labelledby="collection-title">
+        <p class="section-kicker">SÉLECTION EXCLUSIVE</p>
         <h2 id="collection-title">COLLECTION SIGNATURE</h2>
-        <p class="section-subtitle">Nos créations les plus appréciées.</p>
+        <p class="section-subtitle">Des pièces choisies pour leur éclat et leur caractère.</p>
         <div class="product-grid">
           ${featured.map((item, index) => `
             <button class="product-card" type="button" data-product="${index}" aria-label="Découvrir ${item.name}">
               <span class="product-image"><img src="${item.image}" alt="${item.name}" loading="lazy"></span>
               <span class="product-name">${item.name}</span>
+              <span class="product-discover">DÉCOUVRIR LA PIÈCE <span aria-hidden="true">↗</span></span>
             </button>
           `).join("")}
+        </div>
+      </section>
+
+      <section class="maison-section" id="maison" aria-labelledby="maison-title">
+        <div class="maison-ornament" aria-hidden="true">✧</div>
+        <p class="section-kicker">L'UNIVERS VELVORIA</p>
+        <h2 id="maison-title">Le charme se révèle<br>dans les détails.</h2>
+        <p class="maison-copy">MISS VELVORIA célèbre une élégance féminine, affirmée et intemporelle. Une sélection pensée pour celles qui savent que le raffinement n'a pas besoin d'en faire trop.</p>
+        <span class="maison-rule" aria-hidden="true"></span>
+        <p class="maison-motto">L'ÉLÉGANCE EN SILENCE</p>
+      </section>
+
+      <section class="experience-section" id="services" aria-label="L'expérience MISS VELVORIA">
+        <div class="experience-item">
+          <span class="experience-symbol" aria-hidden="true">✧</span>
+          <p class="experience-title">SÉLECTION RAFFINÉE</p>
+          <p class="experience-copy">Des détails choisis avec attention.</p>
+        </div>
+        <div class="experience-item">
+          <span class="experience-symbol" aria-hidden="true">◇</span>
+          <p class="experience-title">PRÉSENTATION SOIGNÉE</p>
+          <p class="experience-copy">Le plaisir commence dès l'ouverture.</p>
+        </div>
+        <div class="experience-item">
+          <span class="experience-symbol" aria-hidden="true">⌖</span>
+          <p class="experience-title">LIVRAISON NATIONALE</p>
+          <p class="experience-copy">À travers les 69 wilayas.</p>
         </div>
       </section>
     </main>
     <footer class="site-footer">
       <img class="footer-logo" src="/images/velvoria-emblem.webp" alt="VELVORIA">
-      <p class="footer-name">MISS VELVORIA MAISON DE JOAILLERIE</p>
-      <p class="copyright">© 2026 MISS VELVORIA <span aria-hidden="true">•</span> Music: <a href="https://amclassical.com/creativecommons.shtml" target="_blank" rel="noopener noreferrer">A-M Classical</a></p>
+      <p class="footer-name">MISS VELVORIA</p>
+      <p class="footer-subtitle">MAISON DE JOAILLERIE</p>
+      <p class="footer-motto">L'ÉLÉGANCE EN SILENCE</p>
+      <p class="copyright">© 2026 MISS VELVORIA. TOUS DROITS RÉSERVÉS.</p>
     </footer>
     <dialog class="product-dialog" id="product-dialog">
       <button class="dialog-close" id="dialog-close" type="button" aria-label="Fermer">×</button>
       <div id="product-detail"></div>
     </dialog>
-    <audio id="classical-audio" preload="none" loop>
-      <source src="https://amclassical.com/mp3/amclassical_beethoven_fur_elise.mp3" type="audio/mpeg">
-    </audio>
   `;
 
-  document.querySelector("#music-toggle").addEventListener("click", toggleMusic);
   document.querySelector("#dialog-close").addEventListener("click", () => document.querySelector("#product-dialog").close());
   document.querySelectorAll(".product-card").forEach((card) =>
     card.addEventListener("click", () => showProduct(Number(card.dataset.product)))
   );
-}
-
-async function toggleMusic() {
-  const audio = document.querySelector("#classical-audio");
-  const button = document.querySelector("#music-toggle");
-  const label = document.querySelector("#music-label");
-  if (!musicPlaying) {
-    try {
-      await audio.play();
-      musicPlaying = true;
-      button.setAttribute("aria-pressed", "true");
-      button.classList.add("is-playing");
-    } catch {
-      label.textContent = "Music unavailable";
-    }
-  } else {
-    audio.pause();
-    musicPlaying = false;
-    button.setAttribute("aria-pressed", "false");
-    button.classList.remove("is-playing");
-  }
 }
 
 function showProduct(index) {
