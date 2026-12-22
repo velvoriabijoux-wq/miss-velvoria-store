@@ -25,7 +25,7 @@ function productFor(item) {
 
 function render() {
   app.innerHTML = `
-    <div class="topbar"><p>Livraison 69 Wilayas <span>•</span> Livraison gratuite dès 10 000 DZD</p></div>
+    <div class="topbar"><p>Livraison 69 Wilayas</p></div>
     <header class="site-header">
       <a class="brand-lockup" href="/" aria-label="MISS VELVORIA — Maison de Joaillerie">
         <img class="header-logo" src="/images/miss-velvoria-wordmark.webp" alt="MISS VELVORIA">
