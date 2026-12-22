@@ -794,3 +794,7 @@ button{cursor:pointer}
 .admin-product-info strong{font-size:13px}
 .admin-secondary{padding:8px}
 .admin-order-foot select{max-width:155px}
+/* Avoid showing the previous product photo while its replacement loads */
+.product-image img,.detail-image,.admin-product>img{opacity:0;transition:opacity .18s ease}
+.product-image img.is-loaded,.detail-image.is-loaded,.admin-product>img.is-loaded{opacity:1}
+.product-image,.admin-product>img{background:#eee7dc}
