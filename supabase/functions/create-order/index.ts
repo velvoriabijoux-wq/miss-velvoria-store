@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const staticOrigins=["https://miss-velvoria-preview.vercel.app",
-  "https://miss-velvoria-preview-dshanous-9603.vercel.app","https://miss-velvoria-preview-dshanous-9603.vercel.app","https://miss-velvoria-preview-e3gj8xo9s-dshanous-9603.vercel.app"];
+  "https://miss-velvoria-preview-dshanous-9603.vercel.app","https://miss-velvoria-preview-dshanous-9603.vercel.app","https://miss-velvoria-preview-e3gj8xo9s-dshanous-9603.vercel.app","https://miss-velvoria-preview-git-storefront-final-dshanous-9603.vercel.app","https://miss-velvoria-preview-l51u8vrq2-dshanous-9603.vercel.app"];
 const allowedOrigins=new Set([...staticOrigins,...(Deno.env.get("STORE_ALLOWED_ORIGINS")??"").split(",").map(v=>v.trim()).filter(Boolean),Deno.env.get("STORE_ALLOWED_ORIGIN")??""].filter(Boolean));
 const headersFor=(origin:string)=>({"Access-Control-Allow-Origin":allowedOrigins.has(origin)?origin:"null","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"});
 const json=(body:unknown,status=200,origin="")=>new Response(JSON.stringify(body),{status,headers:{...headersFor(origin),"Content-Type":"application/json"}});
@@ -22,8 +22,18 @@ Deno.serve(async(req)=>{
  if(normalizedItems.some((item)=>! /^[0-9a-f-]{36}$/i.test(item.product_id)||!Number.isInteger(item.quantity)))return json({error:"Invalid products."},400,origin);
  const {data:orderId,error}=await admin.rpc("place_store_order",{p_customer_name:customer_name,p_phone:phone,p_wilaya_code:wilaya_code,p_wilaya_name:wilaya_name,p_commune:commune,p_address:address,p_customer_note:customer_note,p_items:normalizedItems,p_language:language});
  if(error||!orderId)return json({error:error?.message?.includes("المنتج")?error.message:"Could not place this order. Please review availability and try again."},409,origin);
- const {data:order}=await admin.from("orders").select("order_number,total_dzd").eq("id",orderId).single();
+ const {data:order,error:orderReadError}=await admin.from("orders").select("order_number,total_dzd").eq("id",orderId).single();
+ if(orderReadError)console.error("Order detail lookup failed",{code:orderReadError.code,message:orderReadError.message});
  const botToken=Deno.env.get("TELEGRAM_BOT_TOKEN")??"",chatId=Deno.env.get("TELEGRAM_CHAT_ID")??"";
- if(botToken&&chatId&&order){const message=["🛍️ MISS VELVORIA — New order",`Order: #${order.order_number}`,`Customer: ${customer_name}`,`Phone: ${phone}`,`Wilaya: ${wilaya_name} (${wilaya_code})`,`Commune: ${commune}`,`Total: ${new Intl.NumberFormat("fr-DZ").format(order.total_dzd)} DZD`,`Language: ${language}`].join("\n");try{await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId,text:message})})}catch{/* order saved even if Telegram is unavailable */}}
+ if(!botToken||!chatId){console.error("Telegram notification not configured",{hasToken:Boolean(botToken),hasChatId:Boolean(chatId)});}
+ else {
+  const message=["🛍️ MISS VELVORIA — New order",order?.order_number?`Order: #${order.order_number}`:`Order ID: ${orderId}`,`Customer: ${customer_name}`,`Phone: ${phone}`,`Wilaya: ${wilaya_name} (${wilaya_code})`,`Commune: ${commune}`,`Address: ${address}`,`Total: ${order?.total_dzd!=null?new Intl.NumberFormat("fr-DZ").format(order.total_dzd)+" DZD":"check admin panel"}`,`Language: ${language}`].join("\n");
+  try{
+   const tgResponse=await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId,text:message})});
+   const tgBody=await tgResponse.json().catch(()=>({}));
+   if(!tgResponse.ok||tgBody.ok!==true)console.error("Telegram sendMessage failed",{status:tgResponse.status,error_code:tgBody.error_code,description:tgBody.description});
+   else console.log("Telegram notification sent",{order_id:orderId});
+  }catch(e){console.error("Telegram request error",String(e));}
+ }
  return json({success:true,order_number:order?.order_number??null,total_dzd:order?.total_dzd??null},201,origin);
 });
