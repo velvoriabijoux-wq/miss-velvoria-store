@@ -780,3 +780,49 @@ body,button,input,select,textarea{font-family:var(--body-font),sans-serif}
  .signature-page .signature-mini-product .mini-photo,
  .signature-page .signature-collection .product-card{transition:transform .35s ease,box-shadow .35s ease}
 }
+
+/* Luxury product inspection */
+.product-card{cursor:pointer}
+.product-photo{position:relative}
+.product-view-hint{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 12px;background:rgba(42,15,22,.82);color:#f8eddb;text-align:center;font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(5px);transition:.25s ease;pointer-events:none}
+.product-card:hover .product-view-hint,.product-card:focus-within .product-view-hint{opacity:1;transform:none}
+.product-detail-modal{position:fixed;z-index:120;inset:0;background:#fbf7f0;display:none;overflow-y:auto;padding:clamp(24px,5vw,64px);color:var(--ink)}
+.product-detail-modal.open{display:block}
+.detail-close{position:fixed;z-index:4;top:18px;right:22px;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;background:#fbf7f0;color:var(--wine);font:30px Georgia;cursor:pointer}
+#productDetailContent{width:min(1180px,100%);min-height:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:clamp(32px,6vw,84px);align-items:center}
+.detail-gallery{min-width:0}
+.detail-main-image{position:relative;display:grid;place-items:center;min-height:500px;padding:18px;background:#fff;border:1px solid var(--gold);box-shadow:inset 0 0 0 7px #f7efe5}
+.detail-main-image img{display:block;width:100%;height:min(72vh,760px);object-fit:contain;cursor:zoom-in}
+.detail-image-caption{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.12em;color:#887967}
+.detail-thumbnails{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.detail-thumb{width:76px;height:76px;padding:4px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.detail-thumb.active{border:2px solid var(--gold)}
+.detail-thumb img{width:100%;height:100%;object-fit:contain}
+.detail-copy{padding:35px 0}
+.detail-kicker{color:var(--gold);font-size:10px;letter-spacing:.2em}
+.detail-copy h2{margin:16px 0;color:var(--wine);font:500 clamp(38px,5vw,60px) 'Cormorant Garamond',Georgia,serif}
+.detail-price{margin:0;color:var(--wine);font:600 25px 'Cormorant Garamond',Georgia,serif}
+.detail-old-price{color:#9b746e;font-size:13px}
+.detail-divider{width:100%;height:1px;margin:26px 0;background:linear-gradient(90deg,var(--gold),transparent)}
+.detail-copy h3{margin:0 0 10px;color:var(--wine);font:500 25px 'Cormorant Garamond',Georgia,serif}
+.detail-description{white-space:pre-line;color:var(--muted);font:15px/2 'DM Sans',sans-serif}
+.detail-availability{margin:24px 0 12px;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.detail-add-button{width:100%;min-height:50px;border:0;background:var(--wine);color:#fff;font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.detail-add-button:disabled{opacity:.45;cursor:not-allowed}
+.detail-note{color:var(--muted);font-size:10px;line-height:1.8}
+.image-lightbox{position:fixed;z-index:160;inset:0;display:none;place-items:center;padding:30px;background:rgba(22,10,14,.97)}
+.image-lightbox.open{display:grid}
+.image-lightbox img{max-width:96vw;max-height:94vh;object-fit:contain}
+.image-lightbox button{position:absolute;top:16px;right:20px;border:1px solid var(--gold);border-radius:50%;width:42px;height:42px;background:transparent;color:#fff;font:30px Georgia}
+body.detail-open{overflow:hidden}
+@media(max-width:760px){
+ #productDetailContent{grid-template-columns:1fr;gap:22px;align-items:start;padding:36px 0 20px}
+ .product-detail-modal{padding:18px 16px 30px}
+ .detail-close{top:10px;right:12px;width:38px;height:38px}
+ .detail-main-image{min-height:340px;padding:10px}
+ .detail-main-image img{height:54vh;max-height:540px}
+ .detail-copy{padding:4px 3px}
+ .detail-copy h2{font-size:42px}
+ .detail-thumbnails{gap:8px}
+ .detail-thumb{width:64px;height:64px}
+}
