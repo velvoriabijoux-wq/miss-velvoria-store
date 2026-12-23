@@ -1,7 +1,7 @@
 import { db } from "./config.js";
 const $=s=>document.querySelector(s), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const BUCKET="velvoria-products";
-const ADMIN_REDIRECT="https://miss-velvoria-preview-git-storefront-final-dshanous-9603.vercel.app/admin.html";
+const ADMIN_REDIRECT="https://miss-velvoria-restored-preview.vercel.app/admin.html";
 let mode="login",allProducts=[];
 const statuses={pending:"جديد",confirmed:"مؤكد",preparing:"قيد التحضير",shipped:"تم الشحن",delivered:"تم التسليم",cancelled:"ملغى"};
 const money=n=>new Intl.NumberFormat("fr-DZ").format(Number(n)||0)+" دج";
