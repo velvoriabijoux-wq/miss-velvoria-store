@@ -826,3 +826,13 @@ body.detail-open{overflow:hidden}
  .detail-thumbnails{gap:8px}
  .detail-thumb{width:64px;height:64px}
 }
+
+
+/* Slim category navigation directly below the brand header */
+.category-top-nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,38px);padding:13px 22px;border-top:1px solid rgba(201,168,106,.22);border-bottom:1px solid rgba(201,168,106,.35);background:#f8f1e8;overflow-x:auto;scrollbar-width:none;white-space:nowrap;position:relative;z-index:5}
+.category-top-nav::-webkit-scrollbar{display:none}
+.category-top-link{border:0;background:transparent;color:var(--wine);font:500 11px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 2px;cursor:pointer;position:relative;flex:0 0 auto}
+.category-top-link:after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:1px;background:var(--gold);transition:right .25s ease}
+.category-top-link:hover:after,.category-top-link.active:after{right:0}
+.category-top-link.active{color:var(--gold)}
+@media(max-width:640px){.category-top-nav{justify-content:flex-start;gap:22px;padding:12px 18px}.category-top-link{font-size:10px;letter-spacing:.08em}}
