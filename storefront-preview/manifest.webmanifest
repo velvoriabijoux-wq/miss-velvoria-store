@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "MISS VELVORIA — Maison de Joaillerie",
+  "short_name": "MISS VELVORIA",
+  "description": "La boutique officielle MISS VELVORIA.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5EAD8",
+  "theme_color": "#4A0E18",
+  "icons": [
+    {
+      "src": "./icons/velvoria-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
