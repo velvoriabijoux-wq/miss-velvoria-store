@@ -836,3 +836,10 @@ body.detail-open{overflow:hidden}
 .category-top-link:hover:after,.category-top-link.active:after{right:0}
 .category-top-link.active{color:var(--gold)}
 @media(max-width:640px){.category-top-nav{justify-content:flex-start;gap:22px;padding:12px 18px}.category-top-link{font-size:10px;letter-spacing:.08em}}
+
+
+/* Clear luxury out-of-stock label */
+.signature-page .product-photo{overflow:hidden}
+.signature-page .stock-status-badge{position:absolute;z-index:3;top:12px;left:12px;right:auto;max-width:calc(100% - 24px);padding:8px 11px;background:#4a0e18;color:#fff4e5;border:1px solid #c9a86a;font:600 9px/1.2 "DM Sans",sans-serif;letter-spacing:.12em;text-align:center;box-shadow:0 3px 10px rgba(35,8,15,.2)}
+.signature-page[dir="rtl"] .stock-status-badge{left:auto;right:12px}
+.signature-page .product-actions button:disabled{opacity:.55;cursor:not-allowed}
