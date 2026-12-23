@@ -882,3 +882,17 @@ button{cursor:pointer}
 .velvoria-manifesto h2{max-width:700px;margin:0 auto 20px;font:500 clamp(27px,3.5vw,42px) var(--serif)}
 .velvoria-manifesto>span:last-child{font-size:9px;letter-spacing:.2em;color:var(--gold-soft)}
 @media(max-width:700px){.maison-experience{padding:52px 16px 0}.maison-feature-grid{grid-template-columns:1fr;gap:12px;margin-bottom:48px}.maison-feature-large{grid-row:auto;min-height:430px}.maison-feature{min-height:280px}.advisor-panel{grid-template-columns:1fr;gap:22px;padding:25px 18px;margin-bottom:52px}.advisor-copy h2{font-size:36px}.advisor-result{grid-column:auto}.topic-card summary{gap:12px}.topic-card summary strong{font-size:19px}.velvoria-manifesto{margin:0 -16px;padding:48px 18px}}
+
+
+/* Expanded elegance & beauty library */
+.library-count{display:inline-flex;gap:12px;align-items:center;margin-top:15px;padding:9px 17px;border:1px solid rgba(201,168,106,.55);color:var(--bordeaux);font-size:11px;letter-spacing:.04em}
+.library-count span{color:var(--gold)}
+.library-tools{display:grid;grid-template-columns:1fr 240px;gap:12px;margin:0 auto 24px;max-width:900px}
+.library-tools input,.library-tools select{width:100%;min-height:48px;padding:12px 15px;border:1px solid var(--line);border-radius:0;background:#fffdf9;color:var(--ink);font:inherit;font-size:13px}
+.library-category{margin:0 0 28px}
+.library-category>h3{display:flex;align-items:center;gap:13px;margin:0;padding:16px 8px;border-bottom:1px solid var(--gold);color:var(--bordeaux);font:500 26px var(--serif)}
+.library-category>h3>span{color:var(--gold);font:italic 18px var(--serif)}
+.library-category>h3 small{margin-inline-start:auto;color:var(--muted);font:normal 10px sans-serif}
+.topic-card[hidden],.library-category[hidden]{display:none!important}
+.library-empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:700px){.library-tools{grid-template-columns:1fr}.library-category>h3{font-size:23px}.library-category>h3 small{font-size:9px}}
