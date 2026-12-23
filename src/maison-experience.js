@@ -1,60 +1,80 @@
-const topics = [
-  { id:"balance", title:"فنّ التوازن", desc:"كيف تختارين قطعة محورية وتمنحين بقية التفاصيل مساحة للتنفس." },
-  { id:"necklines", title:"القلائد والياقات", desc:"اختيار طول القلادة بما ينسجم مع شكل فتحة الملابس." },
-  { id:"metals", title:"لغة المعادن", desc:"مزج الذهبي والفضي بانسجام من خلال تكرار لون أو تفصيل رابط." },
-  { id:"occasion", title:"من النهار إلى المساء", desc:"تعديل حضور الإكسسوارات حسب الإضاءة وطبيعة المناسبة." },
-  { id:"care", title:"طقوس العناية", desc:"عادات بسيطة تساعد على الحفاظ على القطع ومظهرها." },
-  { id:"personal", title:"بصمتكِ الخاصة", desc:"بناء أسلوب شخصي بدل اتباع كل صيحة عابرة." }
+const library = [
+{category:"الأسلوب الشخصي",items:[
+["اكتشاف أسلوبكِ","راقبي القطع التي تعودين إليها باستمرار: القصّات، الألوان، والخامات. اجمعي صوراً تلهمكِ ثم ابحثي عن القواسم المشتركة بينها. أسلوبكِ ليس اسماً جاهزاً؛ إنه اختيارات تتكرر لأنها تعبّر عنكِ."],
+["خزانة ذكية","ابدئي بقطع أساسية متناسقة يمكن ارتداؤها بأكثر من طريقة. أضيفي بعدها قطعاً مميزة تعبّر عن ذوقكِ. قبل الشراء، اسألي: هل أستطيع تنسيقها مع ثلاث قطع أملكها؟"],
+["التناسب والقصّات","انتبهي إلى موضع نهاية القطعة، وحجمها، وانسيابها مع الجسم. جرّبي أكثر من مقاس وقصّة، فالتوازن البصري أهم من اتباع قاعدة ثابتة."],
+["الأناقة الهادئة","اختاري جودة المظهر والملاءمة والاهتمام بالتفاصيل بدلاً من كثرة الشعارات أو الزخارف. البساطة تصبح مميزة عندما تكون مقصودة ومتقنة."]
+]},
+{category:"الألوان والأقمشة",items:[
+["بناء لوحة ألوان","اختاري لوناً أساسياً، ولوناً مساعداً، ولمسة بارزة. الألوان المحايدة مثل العاجي والأسود والكحلي والبيج تسهّل التنسيق، ويمكن إضافة لون غني بجرعات محسوبة."],
+["الألوان الدافئة والباردة","الألوان الدافئة تميل إلى الأصفر والأحمر والبرتقالي، والباردة إلى الأزرق والأخضر والبنفسجي. جرّبي اللون قرب الوجه في ضوء النهار ولا تعتمدي على تصنيف نظري وحده."],
+["تنسيق النقوش","عند جمع نقوش مختلفة، ابحثي عن لون مشترك أو اختلاف واضح في حجم النقشة. اتركي مساحة هادئة في بقية الإطلالة حتى لا تتنافس التفاصيل."],
+["فهم الأقمشة","انتبهي إلى ملمس القماش ووزنه وانسداله وطريقة العناية به. قراءة بطاقة التركيب والغسيل تساعدكِ على اختيار القطعة المناسبة واستدامتها."]
+]},
+{category:"الإكسسوارات والمجوهرات",items:[
+["القطعة المحورية","اختاري عنصراً واحداً يقود الإطلالة: أقراطاً بارزة أو قلادة أو سواراً. اجعلي بقية القطع مكملة لا منافسة."],
+["القلائد والياقات","مع الياقة المفتوحة يمكن تجربة قلادة قصيرة أو طبقات متدرجة. الياقة العالية قد تجعل الأقراط أو السوار نقطة التركيز. راقبي المسافة بين القلادة وحافة القماش."],
+["فن الطبقات","اجمعي أطوالاً مختلفة بوضوح، وامزجي سلاسل رفيعة مع قطعة أكثر حضوراً. تجنبي تشابك الطبقات باختيار أوزان وأطوال متباينة."],
+["مزج الذهبي والفضي","كرري المعدنين في أكثر من موضع أو اختاري قطعة تجمعهما. حافظي على رابط في الشكل أو الأسلوب ليبدو المزج منسجماً."],
+["الأقراط وتسريحة الشعر","الشعر المرفوع يبرز الأقراط الطويلة أو الهندسية، بينما قد تناسب الأقراط الصغيرة الشعر المنسدل. اختاري أيضاً ما يريحكِ طوال اليوم."],
+["العناية بالقطع","اتبعي تعليمات الخامة إن توفرت. أبعدي القطع عن العطور والرطوبة والمنظفات، وامسحيها بلطف بقطعة قماش مناسبة واحفظيها منفصلة وجافة."]
+]},
+{category:"المكياج والجمال",items:[
+["تحضير البشرة للمكياج","ابدئي ببشرة نظيفة، ثم مرطب يناسب احتياجاتها وواقي شمس نهاراً. اتركي المنتجات تمتص قبل وضع المكياج، وأزيليه بلطف في نهاية اليوم."],
+["اختيار درجة كريم الأساس","اختبري الدرجة على خط الفك في ضوء طبيعي، وانتظري قليلاً لملاحظة تغيّر اللون. الهدف هو الانسجام مع لون الرقبة، لا تفتيح البشرة أو تغميقها."],
+["توازن المكياج","إذا اخترتِ عينين قويتين، يمكنكِ إبقاء الشفاه أكثر هدوءاً، والعكس صحيح. هذه وسيلة للتوازن وليست قاعدة تمنع التجربة."],
+["تنسيق أحمر الشفاه","اختاري الدرجة وفق الإطلالة والإضاءة وراحتكِ. جرّبي اللون على الشفاه إن أمكن، وراعي اختلاف ظهور الدرجات بين الإضاءة الداخلية والنهارية."],
+["نظافة أدوات المكياج","نظفي الفرش والإسفنج بانتظام واتركيها تجف تماماً. لا تشاركي مستحضرات العين والشفاه، وتخلصي من المنتج إذا تغيرت رائحته أو قوامه."]
+]},
+{category:"العناية بالبشرة والشعر",items:[
+["روتين بسيط للبشرة","الأساس غالباً هو تنظيف لطيف، ترطيب مناسب، وواقي شمس واسع الطيف نهاراً. أدخلي المنتجات الجديدة تدريجياً، وتوقفي عن المنتج الذي يسبب تهيجاً واضحاً."],
+["واقي الشمس","اختاري واقياً واسع الطيف بعامل حماية مناسب، وضعي كمية كافية وجدديه عند التعرض المستمر للشمس أو بعد السباحة والتعرق وفق التعليمات."],
+["فهم مكونات العناية","اقرئي قائمة المكونات وتعليمات الاستخدام، ولا تجمعي عدة مواد فعالة قوية دفعة واحدة. البشرة تختلف؛ والاستشارة الطبية أفضل عند وجود مشكلة مستمرة أو تفاعل شديد."],
+["العناية بالشعر","اختاري الشامبو والبلسم حسب طبيعة فروة الرأس والشعر. قللي الحرارة العالية، واستخدمي واقياً حرارياً عند التصفيف، وتجنبي شد الشعر بعنف."],
+["العناية بالأظافر واليدين","رطبي اليدين والجلد المحيط بالأظافر، واستخدمي القفازات عند التعامل مع المنظفات. لا تقصي الجلد المحيط بالأظافر بعمق."]
+]},
+{category:"العطر والحضور",items:[
+["اختيار العطر","جرّبي العطر على البشرة واتركي له وقتاً ليتطور؛ فالرائحة الأولى تختلف عن رائحته بعد ساعات. اختاري ما يريحكِ ويناسب المكان."],
+["عائلات العطور","من العائلات الشائعة الزهرية، الحمضية، الخشبية، والعنبرية. وصف العائلة يساعد على الاستكشاف لكنه لا يغني عن التجربة الشخصية."],
+["آداب استخدام العطر","اجعلي الرائحة قريبة ولطيفة في الأماكن المغلقة والعمل. راعي حساسية الآخرين، فالحضور الأنيق لا يحتاج إلى عطر قوي."]
+]},
+{category:"المناسبات والإتيكيت",items:[
+["إطلالة العمل","اختاري ملابس مريحة ومرتبة تناسب طبيعة المكان، مع ألوان متوازنة وإكسسوارات غير مشتتة. راجعي قواعد اللباس الخاصة ببيئة العمل."],
+["السهرات والمناسبات","انطلقي من طبيعة المناسبة ووقتِها ومكانها. اختاري نقطة تركيز واحدة في الإطلالة، وتأكدي من راحة الحذاء والملابس قبل الخروج."],
+["آداب اللقاء","اللباقة تبدأ بالإنصات، واحترام الوقت، والحديث الواضح، وترك مساحة للآخرين. التفاصيل الصغيرة تصنع انطباعاً أجمل من المبالغة."],
+["العناية بالمظهر اليومي","ملابس نظيفة ومعتنى بها، شعر مرتب بالطريقة التي تفضلينها، وأظافر نظيفة؛ عادات بسيطة تمنحكِ إحساساً بالاستعداد والثقة."]
+]},
+{category:"التسوق والاختيار الواعي",items:[
+["قبل شراء قطعة","افحصي الخامة والإغلاق والوزن والتشطيب، واسألي عن تعليمات العناية وسياسة الاستبدال. الصورة وحدها لا تكفي للحكم على الجودة."],
+["الشراء بوعي","حددي ميزانية وقائمة احتياجات، وقارني بين الاستخدام المتوقع والسعر. لا تجعلي التخفيض وحده سبباً للشراء."],
+["تنظيم المجوهرات","خزني القطع في أماكن جافة ومنفصلة لتقليل الخدش والتشابك. راجعيها دورياً ونظفيها وفق نوع الخامة."]
+]}
 ];
 const advice = {
-  occasion: {
-    day: "لإطلالة نهارية: اختاري قطعة أو قطعتين خفيفتين، ووازني بين الراحة والبساطة. اتركي التفصيل الأكثر لفتاً للنظر هو نقطة التركيز.",
-    evening: "للمساء: يمكنكِ رفع مستوى اللمعان أو اختيار قطعة أكثر حضوراً. إن كانت الأقراط بارزة، خففي من حضور القلادة.",
-    formal: "للمناسبات الرسمية: ابحثي عن انسجام الخامات والألوان، واختاري قطعة محورية واحدة حتى تبدو الإطلالة مدروسة."
-  },
-  neckline: {
-    open: "الياقة المفتوحة تمنح مساحة لقلادة قصيرة أو طبقات متدرجة. راقبي المسافة بين القلادة وحافة الياقة.",
-    high: "مع الياقة العالية، قد تكون الأقراط أو السوار نقطة التركيز الأجمل، دون ازدحام حول الرقبة.",
-    v: "مع ياقة V، يمكن لقلادة تتبع خط الياقة أن تبدو متوازنة؛ اختاري طولاً لا يختفي داخل الملابس."
-  },
-  metal: {
-    gold: "الذهبي ينسجم مع الدرجات الدافئة والعاجية والبنية، ويمنح الإطلالة دفئاً بصرياً.",
-    silver: "الفضي ينسجم غالباً مع الدرجات الباردة والأبيض والأسود، ويمنح إحساساً هادئاً ونظيفاً.",
-    mixed: "لجمع المعدنين، كرري كل لون مرة أخرى أو اختاري قطعة تجمعهما. وجود رابط بصري يجعل المزج مقصوداً."
-  }
+ occasion:{day:"للنهار: اختاري قطعاً خفيفة ومريحة، واجعلي تفصيلاً واحداً نقطة التركيز.",evening:"للمساء: يمكنكِ زيادة اللمعان أو اختيار قطعة أوضح، مع موازنة بقية التفاصيل.",formal:"للمناسبة الرسمية: راعي طبيعة المكان واللباس، واختاري تنسيقاً متماسكاً غير مزدحم."},
+ neckline:{open:"الياقة المفتوحة تمنح مساحة لقلادة قصيرة أو طبقات متدرجة؛ راقبي المسافة عن حافة القماش.",high:"مع الياقة العالية، قد تكون الأقراط أو السوار نقطة التركيز المناسبة.",v:"مع ياقة V، جرّبي قلادة تتبع خط الياقة دون أن تختفي داخل الملابس."},
+ metal:{gold:"الذهبي يضيف دفئاً بصرياً، ويمكن تنسيقه مع العاجي والدرجات الترابية وغيرها بحسب الدرجة.",silver:"الفضي يمنح إحساساً بارداً ونظيفاً، ويبدو جميلاً مع ألوان كثيرة منها الأسود والأبيض.",mixed:"لجمع المعدنين، كرري كل لون أو اختاري قطعة تجمعهما حتى يبدو المزج مقصوداً."}
 };
-export function mountMaisonExperience() {
-  const main = document.querySelector("main");
-  if (!main || document.querySelector("#maison-experience")) return;
-  const section = document.createElement("section");
-  section.id = "maison-experience";
-  section.className = "maison-experience";
-  section.innerHTML = `
-    <div class="maison-heading"><p class="eyebrow">THE VELVORIA EDIT · دليل الذوق</p><p class="maison-kicker">أسلوبكِ يبدأ من التفاصيل</p><h2>اكتشفي فنّ اختيار القطعة المناسبة</h2><p>مساحة هادئة للإلهام والمعرفة، تساعدكِ على اتخاذ اختيارات تعبّر عنكِ.</p></div>
-    <div class="maison-feature-grid">
-      <article class="maison-feature maison-feature-large"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85" alt="تفاصيل مجوهرات ذهبية على خلفية أنيقة" loading="lazy"><div><span>01 · STYLE NOTES</span><h3>الجمال في التوازن</h3><p>ليس المطلوب أن ترتدي كل ما تحبين في وقت واحد؛ امنحي القطعة المفضلة فرصة لتُرى.</p></div></article>
-      <article class="maison-feature"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85" alt="تفاصيل إكسسوارات راقية" loading="lazy"><div><span>02 · THE DETAILS</span><h3>تفاصيل تصنع الفرق</h3><p>اختاري التناسق في الحجم واللون والملمس، لا التطابق الحرفي.</p></div></article>
-      <article class="maison-feature"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85" alt="قطع إكسسوارات بتصميم أنيق" loading="lazy"><div><span>03 · YOUR SIGNATURE</span><h3>ذوق يشبهكِ</h3><p>الصيحات مصدر إلهام، أما الأسلوب الحقيقي فيبدأ مما يمنحكِ الثقة.</p></div></article>
-    </div>
-    <div class="advisor-panel" id="style-advisor"><div class="advisor-copy"><p class="eyebrow">THE STYLE CONSULTATION</p><h2>مستشارة أناقتكِ</h2><p>أجيبي عن ثلاثة اختيارات بسيطة لتحصلي على اقتراح تنسيق عملي.</p><div class="advisor-note">اقتراحات إرشادية قابلة للتعديل حسب ذوقكِ وراحتكِ.</div></div>
-      <form class="advisor-form" id="advisor-form">
-        <label>المناسبة<select name="occasion"><option value="day">إطلالة يومية</option><option value="evening">سهرة أو عشاء</option><option value="formal">مناسبة رسمية</option></select></label>
-        <label>شكل الياقة<select name="neckline"><option value="open">مفتوحة أو دائرية</option><option value="high">عالية أو مغلقة</option><option value="v">ياقة V</option></select></label>
-        <label>المعدن الذي تفضلينه<select name="metal"><option value="gold">ذهبي</option><option value="silver">فضي</option><option value="mixed">أحب المزج بينهما</option></select></label>
-        <button class="advisor-submit" type="submit">اكتشفي اقتراحكِ <span>✦</span></button>
-      </form>
-      <div class="advisor-result" id="advisor-result" aria-live="polite"><span>YOUR PERSONAL STYLE NOTE</span><p>اختياراتكِ ستتحول هنا إلى اقتراح تنسيق خاص بهذه الإطلالة.</p></div>
-    </div>
-    <div class="edit-section"><div class="edit-title"><p class="eyebrow">A LITTLE KNOWLEDGE, A LASTING STYLE</p><h2>مكتبة الأناقة</h2><p>موضوعات قصيرة، واضحة، يمكنكِ العودة إليها كلما احتجتِ إلى فكرة.</p></div><div class="topic-list">${topics.map((t,i)=>`<details class="topic-card"><summary><span>0${i+1}</span><strong>${t.title}</strong><i>+</i></summary><p>${t.desc}</p></details>`).join("")}</div></div>
-    <div class="velvoria-manifesto"><span>✧</span><p>Elegance is an attitude.</p><h2>الأناقة ليست كثرة التفاصيل، بل حسن اختيارها.</h2><span>MISS VELVORIA · MAISON DE JOAILLERIE</span></div>
-  `;
-  main.appendChild(section);
-  const form = section.querySelector("#advisor-form");
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    const values = Object.fromEntries(new FormData(form));
-    const result = section.querySelector("#advisor-result");
-    result.innerHTML = `<span>YOUR PERSONAL STYLE NOTE</span><h3>اقتراحكِ لهذا اليوم</h3><p>${advice.occasion[values.occasion]}</p><p>${advice.neckline[values.neckline]}</p><p>${advice.metal[values.metal]}</p><small>تذكّري: هذه مبادئ مرنة وليست قواعد ملزمة. اختاري دائماً ما يشبهكِ.</small>`;
-    result.classList.add("is-revealed");
-  });
+export function mountMaisonExperience(){
+ const main=document.querySelector("main");if(!main||document.querySelector("#maison-experience"))return;
+ const section=document.createElement("section");section.id="maison-experience";section.className="maison-experience";
+ const total=library.reduce((n,c)=>n+c.items.length,0);
+ section.innerHTML=`
+ <div class="maison-heading"><p class="eyebrow">THE VELVORIA EDIT · ENCYCLOPÉDIE DU STYLE</p><p class="maison-kicker">مساحة للذوق والمعرفة</p><h2>دليلكِ الشامل للأناقة والجمال</h2><p>مقالات عملية مختارة لتتعرفي على الأسلوب، الألوان، الإكسسوارات، الجمال والعناية، خطوة بخطوة.</p><div class="library-count">${library.length} أبواب معرفية <span>✦</span> ${total} موضوعاً</div></div>
+ <div class="maison-feature-grid">
+ <article class="maison-feature maison-feature-large"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85" alt="تفاصيل مجوهرات ذهبية" loading="lazy"><div><span>01 · STYLE</span><h3>الجمال في التوازن</h3><p>امنحي القطعة المفضلة فرصة لتُرى، واجعلي بقية التفاصيل تكملها.</p></div></article>
+ <article class="maison-feature"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85" alt="إكسسوارات أنيقة" loading="lazy"><div><span>02 · DETAILS</span><h3>تفاصيل تصنع الفرق</h3><p>التناسق في اللون والملمس والحجم يصنع حضوراً مدروساً.</p></div></article>
+ <article class="maison-feature"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85" alt="قطع مجوهرات" loading="lazy"><div><span>03 · BEAUTY</span><h3>اعتني بنفسكِ بلطف</h3><p>روتين بسيط وواعٍ أفضل من كثرة المنتجات بلا حاجة.</p></div></article></div>
+ <div class="advisor-panel" id="style-advisor"><div class="advisor-copy"><p class="eyebrow">THE STYLE CONSULTATION</p><h2>مستشارة أناقتكِ</h2><p>اختاري المناسبة والياقة والمعدن المفضل لتحصلي على اقتراح تنسيق.</p><div class="advisor-note">اقتراحات مرنة؛ ذوقكِ وراحتكِ هما الأساس.</div></div>
+ <form class="advisor-form" id="advisor-form"><label>المناسبة<select name="occasion"><option value="day">إطلالة يومية</option><option value="evening">سهرة أو عشاء</option><option value="formal">مناسبة رسمية</option></select></label><label>شكل الياقة<select name="neckline"><option value="open">مفتوحة أو دائرية</option><option value="high">عالية أو مغلقة</option><option value="v">ياقة V</option></select></label><label>المعدن المفضل<select name="metal"><option value="gold">ذهبي</option><option value="silver">فضي</option><option value="mixed">مزيج بينهما</option></select></label><button class="advisor-submit" type="submit">اكتشفي اقتراحكِ <span>✦</span></button></form>
+ <div class="advisor-result" id="advisor-result" aria-live="polite"><span>YOUR PERSONAL STYLE NOTE</span><p>اختياراتكِ ستتحول هنا إلى اقتراح تنسيق عملي.</p></div></div>
+ <div class="edit-section"><div class="edit-title"><p class="eyebrow">THE MAISON LIBRARY</p><h2>مكتبة الأناقة والجمال</h2><p>ابحثي عن موضوع أو اختاري الباب الذي تريدين استكشافه.</p></div>
+ <div class="library-tools"><input id="library-search" type="search" placeholder="ابحثي عن موضوع..." aria-label="ابحثي في مكتبة الأناقة"><select id="library-category" aria-label="اختاري باباً معرفياً"><option value="all">كل الأبواب</option>${library.map(c=>`<option value="${c.category}">${c.category}</option>`).join("")}</select></div>
+ <div class="library-categories" id="library-categories">${library.map((c,i)=>`<section class="library-category" data-category="${c.category}"><h3><span>0${i+1}</span>${c.category}<small>${c.items.length} موضوعات</small></h3><div class="topic-list">${c.items.map((t,j)=>`<details class="topic-card" data-search="${(t[0]+" "+t[1]).toLowerCase()}"><summary><span>${String(j+1).padStart(2,"0")}</span><strong>${t[0]}</strong><i>+</i></summary><p>${t[1]}</p></details>`).join("")}</div></section>`).join("")}</div><p class="library-empty" id="library-empty" hidden>لم نعثر على موضوع مطابق. جرّبي كلمة أخرى.</p></div>
+ <div class="velvoria-manifesto"><span>✧</span><p>Elegance is an attitude.</p><h2>الأناقة ليست كثرة التفاصيل، بل حسن اختيارها.</h2><span>MISS VELVORIA · MAISON DE JOAILLERIE</span></div>`;
+ main.appendChild(section);
+ const form=section.querySelector("#advisor-form");form.addEventListener("submit",e=>{e.preventDefault();const v=Object.fromEntries(new FormData(form));const result=section.querySelector("#advisor-result");result.innerHTML=`<span>YOUR PERSONAL STYLE NOTE</span><h3>اقتراحكِ لهذا اليوم</h3><p>${advice.occasion[v.occasion]}</p><p>${advice.neckline[v.neckline]}</p><p>${advice.metal[v.metal]}</p><small>هذه مبادئ مرنة وليست قواعد ملزمة؛ اختاري دائماً ما يشبهكِ.</small>`;result.classList.add("is-revealed");});
+ const search=section.querySelector("#library-search"),category=section.querySelector("#library-category");
+ const filter=()=>{const q=search.value.trim().toLowerCase(),cat=category.value;let count=0;section.querySelectorAll(".library-category").forEach(group=>{let visible=0;group.querySelectorAll(".topic-card").forEach(card=>{const match=(!q||card.dataset.search.includes(q))&&(cat==="all"||group.dataset.category===cat);card.hidden=!match;if(match)visible++;});group.hidden=visible===0;count+=visible;});section.querySelector("#library-empty").hidden=count!==0;};
+ search.addEventListener("input",filter);category.addEventListener("change",filter);
 }
