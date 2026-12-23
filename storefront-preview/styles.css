@@ -843,3 +843,20 @@ body.detail-open{overflow:hidden}
 .signature-page .stock-status-badge{position:absolute;z-index:3;top:12px;left:12px;right:auto;max-width:calc(100% - 24px);padding:8px 11px;background:#4a0e18;color:#fff4e5;border:1px solid #c9a86a;font:600 9px/1.2 "DM Sans",sans-serif;letter-spacing:.12em;text-align:center;box-shadow:0 3px 10px rgba(35,8,15,.2)}
 .signature-page[dir="rtl"] .stock-status-badge{left:auto;right:12px}
 .signature-page .product-actions button:disabled{opacity:.55;cursor:not-allowed}
+
+
+/* Dedicated wholesale / reseller section */
+.signature-page .wholesale-section{position:relative;overflow:hidden;padding:clamp(48px,7vw,82px) 22px;background:radial-gradient(ellipse at 50% 0%,#6a2631 0%,#4a0e18 48%,#260910 100%);border-top:1px solid #c9a86a;border-bottom:3px double #c9a86a;color:#f8eddb;text-align:center}
+.signature-page .wholesale-section:before,.signature-page .wholesale-section:after{content:"❧";position:absolute;top:50%;transform:translateY(-50%);font:clamp(44px,7vw,76px) Georgia,serif;color:#c9a86a;opacity:.42}
+.signature-page .wholesale-section:before{left:clamp(12px,5vw,70px)}
+.signature-page .wholesale-section:after{right:clamp(12px,5vw,70px);transform:translateY(-50%) scaleX(-1)}
+.wholesale-inner{position:relative;z-index:1;width:min(720px,100%);margin:0 auto}
+.wholesale-kicker{margin:0 0 13px;color:#e3c783;font-size:10px;letter-spacing:.22em}
+.wholesale-ornament{display:block;margin:0 auto 12px;color:#d7b66e;font:24px Georgia,serif;letter-spacing:.15em}
+.wholesale-inner h2{margin:0;color:#f6e6c5;font:500 clamp(31px,5vw,48px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.13em}
+.wholesale-lead{margin:17px 0 8px;color:#fff8eb;font:500 22px 'Cormorant Garamond',Georgia,serif}
+.wholesale-copy{max-width:570px;margin:0 auto 24px;color:#eadcc8;font:14px/1.9 'DM Sans',sans-serif}
+.wholesale-button{display:inline-flex;align-items:center;justify-content:center;gap:13px;max-width:100%;padding:15px 23px;border:1px solid #dfc27c;background:linear-gradient(110deg,#f0d99c,#c39b50 55%,#e8d18d);color:#35121a;text-decoration:none;font:600 10px/1.5 'DM Sans',sans-serif;letter-spacing:.12em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 7px 20px rgba(15,5,8,.2);transition:transform .25s,box-shadow .25s}
+.wholesale-button:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(15,5,8,.28)}
+.wholesale-note{margin:17px 0 0;color:#d9c49b;font-size:9px;letter-spacing:.08em}
+@media(max-width:640px){.signature-page .wholesale-section{padding:44px 20px}.signature-page .wholesale-section:before{left:4px}.signature-page .wholesale-section:after{right:4px}.wholesale-button{width:min(100%,360px);padding:14px 15px;font-size:9px;letter-spacing:.07em}}
