@@ -40,7 +40,7 @@ type Table<T> = { Row: T; Insert: Partial<T>; Update: Partial<T>; Relationships:
 export type CustomerProfile = { user_id: string; display_name: string; phone: string; created_at: string; updated_at: string };
 export type ChallengeParticipation = { id: string; user_id: string; challenge_id: string; started_at: string; completed_at: string | null };
 export type LoyaltyLedgerEntry = { id: string; user_id: string; order_id: string; points: number; created_at: string };
-export type OrderSummary = { id: string; order_number: number; status: string; total_dzd: number; created_at: string };
+export type OrderSummary = { id: string; customer_user_id: string | null; order_number: number; status: string; total_dzd: number; created_at: string };
 export type Database = {
   public: {
     Tables: {
