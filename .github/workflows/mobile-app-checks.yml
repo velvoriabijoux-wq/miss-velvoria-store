@@ -1,4 +1,4 @@
-name: Mobile app checks
+name: Project checks
 # Validates the mobile app branch before it is considered ready.
 
 on:
@@ -7,6 +7,9 @@ on:
     paths:
       - "mobile-app/**"
       - ".github/workflows/mobile-app-checks.yml"
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
   pull_request:
     paths:
       - "mobile-app/**"
@@ -29,3 +32,17 @@ jobs:
         run: npm install
       - name: TypeScript check
         run: npm run typecheck
+
+  storefront-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install storefront dependencies
+        run: npm install
+      - name: Build storefront
+        run: npm run build
