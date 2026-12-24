@@ -1,13 +1,18 @@
-import { useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View, Pressable } from "react-native";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, View, Pressable } from "react-native";
+import { getTodayPrompt } from "../../src/features/content/api";
+
 const moods=[["🌸","هادئة"],["✨","متحمسة"],["🌷","أحتاج راحة"],["🦋","ممتنة"]];
+const fallbackPrompt="ما الشيء الصغير الذي يمكن أن يجعلكِ أكثر لطفًا مع نفسكِ اليوم؟";
 export default function JournalScreen(){
  const [mood,setMood]=useState("هادئة"); const [note,setNote]=useState("");
+ const [prompt,setPrompt]=useState(fallbackPrompt); const [loading,setLoading]=useState(true);
+ useEffect(()=>{let live=true;getTodayPrompt().then(row=>{if(live&&row?.prompt_ar)setPrompt(row.prompt_ar)}).catch(()=>{}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[]);
  return <ScrollView style={s.page} contentContainerStyle={s.content}>
   <Text style={s.kicker}>HER LITTLE JOURNAL</Text><Text style={s.title}>لحظة لكِ وحدكِ ♡</Text>
   <Text style={s.lead}>ليس عليكِ أن تكوني في أفضل حالاتكِ كل يوم. يكفي أن تصغي لنفسكِ قليلًا.</Text>
   <View style={s.card}><Text style={s.label}>كيف تشعرين اليوم؟</Text><View style={s.moods}>{moods.map(([e,t])=><Pressable key={t} onPress={()=>setMood(t)} style={[s.mood,mood===t&&s.selected]}><Text style={s.moodEmoji}>{e}</Text><Text style={s.moodText}>{t}</Text></Pressable>)}</View></View>
-  <View style={s.card}><Text style={s.label}>سؤال اليوم ✿</Text><Text style={s.question}>ما الشيء الصغير الذي يمكن أن يجعلكِ أكثر لطفًا مع نفسكِ اليوم؟</Text><TextInput value={note} onChangeText={setNote} multiline placeholder="اكتبي ما يخطر بقلبكِ…" placeholderTextColor="#B69BA8" style={s.input}/><Text style={s.hint}>إجابتكِ تبقى على هذه الشاشة مؤقتًا ولا تُرسل لأي جهة.</Text></View>
+  <View style={s.card}><Text style={s.label}>سؤال اليوم ✿</Text>{loading?<ActivityIndicator color="#9C7187" style={{margin:10}}/>:<Text style={s.question}>{prompt}</Text>}<TextInput value={note} onChangeText={setNote} multiline placeholder="اكتبي ما يخطر بقلبكِ…" placeholderTextColor="#B69BA8" style={s.input}/><Text style={s.hint}>كتابتكِ تبقى على هذه الشاشة مؤقتًا ولا تُرسل لأي جهة.</Text></View>
   <View style={s.reminder}><Text style={s.reminderTitle}>تذكّري دائمًا</Text><Text style={s.reminderText}>قيمتكِ لا تتغير بسبب يوم صعب، ولا تحتاجين إلى مقارنة رحلتكِ برحلة أي امرأة أخرى.</Text></View>
  </ScrollView>
 }
