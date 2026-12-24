@@ -11,4 +11,4 @@ export default function TabsLayout() {
   </Tabs>;
 }
 import { Text } from "react-native";
-function TextIcon({symbol,color}:{symbol:string;color:string}) { return <Text style={{fontSize:18,color}}>{symbol}</Text>; }
+function TextIcon({symbol,color}:{symbol:string;color:string|null}) { return <Text style={{fontSize:18,color}}>{symbol}</Text>; }
