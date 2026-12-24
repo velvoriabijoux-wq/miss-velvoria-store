@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "MISS VELVORIA",
+    "slug": "miss-velvoria",
+    "scheme": "missvelvoria",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.missvelvoria.app"
+    },
+    "android": {
+      "package": "com.missvelvoria.app"
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
