@@ -28,7 +28,8 @@ export type RoutineStep = {
   sort_order: number; created_at: string;
 };
 export type DailyPrompt = { id: string; prompt_ar: string; prompt_fr: string; prompt_en: string; prompt_date: string | null; is_active: boolean; created_at: string };
-export type AdminProfile = { user_id: string; role: "admin" | "manager"; created_at: string };\nexport type Challenge = {
+export type AdminProfile = { user_id: string; role: "admin" | "manager"; created_at: string };
+export type Challenge = {
   id: string; slug: string; title_ar: string; title_fr: string; title_en: string;
   description_ar: string; description_fr: string; description_en: string;
   duration_days: number; is_published: boolean; starts_at: string | null; ends_at: string | null;
@@ -36,6 +37,9 @@ export type AdminProfile = { user_id: string; role: "admin" | "manager"; created
 };
 
 type Table<T> = { Row: T; Insert: Partial<T>; Update: Partial<T>; Relationships: [] };
+export type CustomerProfile = { user_id: string; display_name: string; phone: string; created_at: string; updated_at: string };
+export type ChallengeParticipation = { id: string; user_id: string; challenge_id: string; started_at: string; completed_at: string | null };
+export type LoyaltyLedgerEntry = { id: string; user_id: string; order_id: string; points: number; created_at: string };
 export type Database = {
   public: {
     Tables: {
@@ -44,11 +48,15 @@ export type Database = {
       beauty_articles: Table<BeautyArticle>;
       routines: Table<Routine>;
       routine_steps: Table<RoutineStep>;
-      daily_prompts: Table<DailyPrompt>;\n      admin_profiles: Table<AdminProfile>;
+      daily_prompts: Table<DailyPrompt>;
+      admin_profiles: Table<AdminProfile>;
+      customer_profiles: Table<CustomerProfile>;
+      challenge_participations: Table<ChallengeParticipation>;
+      loyalty_ledger: Table<LoyaltyLedgerEntry>;
       challenges: Table<Challenge>;
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: { get_my_loyalty_points: { Args: Record<string, never>; Returns: number } };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };
