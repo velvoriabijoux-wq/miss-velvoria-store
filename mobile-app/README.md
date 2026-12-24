@@ -9,6 +9,7 @@ A separate Expo / React Native application for Android and iOS.
 - The mobile app will connect to the existing MISS VELVORIA Supabase project; it must not create a second product/order database.
 - Public app access uses only the Supabase publishable/anon key. Never place a service-role or secret key in the app.
 - Row Level Security remains the database access boundary.
+- The current public RLS policies allow reading active products, categories, product images, and public store settings. They do not allow anonymous customer order inserts. Checkout must be implemented through a validated server-side function or narrowly scoped database RPC; never weaken RLS or ship a service-role key in the app.
 
 ## Current foundation
 
@@ -16,7 +17,9 @@ A separate Expo / React Native application for Android and iOS.
 - Expo Router
 - TypeScript strict mode
 - Brand color tokens matching the storefront
-- Initial welcome screen placeholder
+- Arabic-first home, catalog, and categories screens
+- Read-only product/category queries against the existing Supabase tables
+- SecureStore-backed Supabase session storage scaffold
 
 ## Next implementation phases
 
