@@ -1,35 +1,45 @@
 # MISS VELVORIA Mobile App
 
-A separate Expo / React Native application for Android and iOS.
+Separate Expo / React Native app for Android and iOS. The storefront remains untouched.
 
-## Architecture
+## Safety and architecture
 
-- The existing storefront remains untouched.
-- The app lives in this `mobile-app/` directory and can later be deployed as a separate Vercel preview using this directory as its root.
-- The mobile app will connect to the existing MISS VELVORIA Supabase project; it must not create a second product/order database.
-- Public app access uses only the Supabase publishable/anon key. Never place a service-role or secret key in the app.
-- Row Level Security remains the database access boundary.
-- The current public RLS policies allow reading active products, categories, product images, and public store settings. They do not allow anonymous customer order inserts. Checkout must be implemented through a validated server-side function or narrowly scoped database RPC; never weaken RLS or ship a service-role key in the app.
+- The app uses the existing Supabase project and its Row Level Security policies.
+- The mobile client contains only the public publishable/anon key. Never add a service-role key or other server secret.
+- Admin tools require a Supabase Auth user whose ID exists in `admin_profiles`.
+- Guest nickname and avatar are stored locally with SecureStore; they are not a cloud identity and may be lost when the app is removed or the device changes.
+- Editorial images and videos are public media in the `velvoria-products` bucket. Upload only content intended for public viewing.
+- Prayer checklist, dhikr counter, and Quran page counter are manual trackers, not prayer-time notifications or verified religious data.
+- No member-to-member messaging or member-uploaded public posts are included in this foundation.
 
-## Current foundation
+## Current features
 
-- Expo SDK 58 stable baseline
-- Expo Router
-- TypeScript strict mode
-- Brand color tokens matching the storefront
-- Arabic-first home, catalog, and categories screens
-- Read-only product/category queries against the existing Supabase tables
-- SecureStore-backed Supabase session storage scaffold
+- Arabic-first home, beauty, routine, journal, challenges, soul, boutique, and magazine screens.
+- Guest profile with local nickname and avatar.
+- Admin-only editorial studio for image/video uploads, immediate publishing, scheduling, and archiving.
+- Magazine refreshes when opened and supports pull-to-refresh.
+- Supabase-backed public content and product foundations.
 
-## Next implementation phases
+## Local development
 
-1. Add the approved brand icon and splash assets.
-2. Configure Supabase client and secure mobile session persistence.
-3. Read active products and categories from the existing database.
-4. Build product details, cart, checkout, and order tracking.
-5. Add customer authentication and notifications.
-6. Add build profiles and store release preparation.
+From this directory:
 
-## Local setup
+```bash
+npm install
+npx expo install --check
+npm run typecheck
+npx expo start
+```
 
-Install dependencies from this directory with the Expo-compatible installer, then run `npx expo start`.
+## Android test build
+
+1. Install EAS CLI: `npm install -g eas-cli`.
+2. Sign in with the app owner's Expo account: `eas login`.
+3. From `mobile-app/`, run `eas build --platform android --profile preview`.
+4. Install the generated APK on an Android phone and test all screens, admin login, media upload, and scheduled publishing.
+
+The first EAS build may ask to link or create an Expo project and configure Android signing. Do not share account passwords or signing secrets in chat.
+
+## Release
+
+Use `eas build --platform android --profile production` only after device testing, privacy/legal review, and owner approval. Production builds are not automatically published to Google Play.
