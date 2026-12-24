@@ -25,7 +25,7 @@ export default function HomeScreen() {
       <Pressable onPress={()=>go("/(tabs)/routine")} style={[s.tile,{backgroundColor:lavender}]}><Text style={s.emoji}>🎀</Text><Text style={s.tileTitle}>روتيني الجميل</Text><Text style={s.tileSub}>خطوات صغيرة كل يوم</Text></Pressable>
       <Pressable onPress={()=>go("/(tabs)/shop")} style={[s.tile,{backgroundColor:cream}]}><Text style={s.emoji}>💎</Text><Text style={s.tileTitle}>البوتيك</Text><Text style={s.tileSub}>اكتشفي اختيارات الدار</Text></Pressable>
       <Pressable onPress={()=>go("/(tabs)/account")} style={[s.tile,{backgroundColor:mint}]}><Text style={s.emoji}>🎁</Text><Text style={s.tileTitle}>نادي المكافآت</Text><Text style={s.tileSub}>امتيازات الزبونات</Text></Pressable>
-      <Pressable onPress={()=>go("/(tabs)/journal")} style={[s.tile,{backgroundColor:"#F1EAF8"}]}><Text style={s.emoji}>📖</Text><Text style={s.tileTitle}>يومياتها</Text><Text style={s.tileSub}>مساحة صغيرة لكِ وحدكِ</Text></Pressable>
+      <Pressable onPress={()=>go("/(tabs)/journal")} style={[s.tile,{backgroundColor:"#F1EAF8"}]}><Text style={s.emoji}>📖</Text><Text style={s.tileTitle}>يومياتها</Text><Text style={s.tileSub}>مساحة صغيرة لكِ وحدكِ</Text></Pressable>\n      <Pressable onPress={()=>go("/(tabs)/challenges")} style={[s.tile,{backgroundColor:"#E9F2EA"}]}><Text style={s.emoji}>🦋</Text><Text style={s.tileTitle}>تحدّياتنا</Text><Text style={s.tileSub}>خطوات ممتعة ومتجددة</Text></Pressable>
     </View>
     <View style={s.quote}><Text style={s.quoteMark}>❀</Text><Text style={s.quoteText}>العناية بنفسكِ ليست رفاهية، بل طريقة لطيفة لتقولي لنفسكِ: أنا أستحق.</Text></View>
     <Text style={s.footer}>A WORLD MADE TO CELEBRATE YOU</Text>
