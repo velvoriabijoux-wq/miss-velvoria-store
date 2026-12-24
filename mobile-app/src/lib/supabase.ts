@@ -2,8 +2,9 @@ import { createClient } from "@supabase/supabase-js";
 import * as SecureStore from "expo-secure-store";
 import type { Database } from "../types/database";
 
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+// This is a Supabase publishable key (safe for public mobile clients), never a service-role secret.
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL ?? "https://ygokaaeqehbxjwxwrbpm.supabase.co";
+const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? "sb_publishable_vv3OaU2GczcDzMWaCSEbnw_rdpvJQJ_";
 
 const secureStorage = {
   getItem: (key: string) => SecureStore.getItemAsync(key),
@@ -12,14 +13,6 @@ const secureStorage = {
 };
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
-
-export const supabase = isSupabaseConfigured
-  ? createClient<Database>(supabaseUrl!, supabaseAnonKey!, {
-      auth: {
-        storage: secureStorage,
-        autoRefreshToken: true,
-        persistSession: true,
-        detectSessionInUrl: false,
-      },
-    })
-  : null;
+export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
+  auth: { storage: secureStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false },
+});
