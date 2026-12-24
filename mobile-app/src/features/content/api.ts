@@ -24,7 +24,8 @@ export async function getRoutineSteps(routineId: string): Promise<RoutineStep[]>
 }
 
 export async function getTodayPrompt(): Promise<DailyPrompt | null> {
-  const now = new Date();\n  const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+  const now = new Date();
+  const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
   const { data, error } = await supabase.from("daily_prompts")
     .select("*").eq("is_active", true)
     .or(`prompt_date.is.null,prompt_date.eq.${today}`)
