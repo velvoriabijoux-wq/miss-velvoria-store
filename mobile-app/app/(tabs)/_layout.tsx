@@ -7,7 +7,7 @@ export default function TabsLayout() {
     <Tabs.Screen name="routine" options={{title:"روتيني",tabBarLabel:"روتيني",tabBarIcon:({color})=><TextIcon symbol="🎀" color={color}/>}}/>
     <Tabs.Screen name="shop" options={{title:"البوتيك",tabBarLabel:"البوتيك",tabBarIcon:({color})=><TextIcon symbol="♢" color={color}/>}}/>
     <Tabs.Screen name="account" options={{title:"حسابي",tabBarLabel:"حسابي",tabBarIcon:({color})=><TextIcon symbol="♡" color={color}/>}}/>
-    <Tabs.Screen name="categories" options={{href:null}}/><Tabs.Screen name="cart" options={{href:null}}/><Tabs.Screen name="journal" options={{href:null}}/>
+    <Tabs.Screen name="categories" options={{href:null}}/><Tabs.Screen name="cart" options={{href:null}}/><Tabs.Screen name="journal" options={{href:null}}/><Tabs.Screen name="challenges" options={{href:null}}/>
   </Tabs>;
 }
 import { Text } from "react-native";
