@@ -16,6 +16,9 @@ export type Product = {
   is_featured: boolean;
   image_url: string | null;
   category_label: string | null;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
 };
 
 export type Category = {
