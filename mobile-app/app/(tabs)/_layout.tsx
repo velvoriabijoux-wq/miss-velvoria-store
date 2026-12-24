@@ -1,18 +1,14 @@
 import { Tabs } from "expo-router";
-const burgundy = "#4A0E18";
-
+const ink = "#713B55";
 export default function TabsLayout() {
-  return (
-    <Tabs screenOptions={{
-      headerShown: false, tabBarActiveTintColor: burgundy, tabBarInactiveTintColor: "#9B9188",
-      tabBarStyle: { backgroundColor: "#FBF7F0", borderTopColor: "#E6D8C5", height: 66, paddingTop: 8, paddingBottom: 8 },
-      tabBarLabelStyle: { fontSize: 10, fontWeight: "600" },
-    }}>
-      <Tabs.Screen name="index" options={{ title: "الرئيسية", tabBarLabel: "الرئيسية" }} />
-      <Tabs.Screen name="shop" options={{ title: "المتجر", tabBarLabel: "المتجر" }} />
-      <Tabs.Screen name="categories" options={{ title: "الأقسام", tabBarLabel: "الأقسام" }} />
-      <Tabs.Screen name="cart" options={{ title: "السلة", tabBarLabel: "السلة" }} />
-      <Tabs.Screen name="account" options={{ title: "حسابي", tabBarLabel: "حسابي" }} />
-    </Tabs>
-  );
+  return <Tabs screenOptions={{headerShown:false,tabBarActiveTintColor:ink,tabBarInactiveTintColor:"#B49AA7",tabBarStyle:{backgroundColor:"#FFF9F7",borderTopColor:"#F0E1E7",height:66,paddingTop:7,paddingBottom:7},tabBarLabelStyle:{fontSize:10,fontWeight:"600"}}}>
+    <Tabs.Screen name="index" options={{title:"عالمي",tabBarLabel:"عالمي",tabBarIcon:({color})=><TextIcon symbol="♡" color={color}/>}}/>
+    <Tabs.Screen name="beauty" options={{title:"الجمال",tabBarLabel:"الجمال",tabBarIcon:({color})=><TextIcon symbol="🪞" color={color}/>}}/>
+    <Tabs.Screen name="routine" options={{title:"روتيني",tabBarLabel:"روتيني",tabBarIcon:({color})=><TextIcon symbol="🎀" color={color}/>}}/>
+    <Tabs.Screen name="shop" options={{title:"البوتيك",tabBarLabel:"البوتيك",tabBarIcon:({color})=><TextIcon symbol="♢" color={color}/>}}/>
+    <Tabs.Screen name="account" options={{title:"حسابي",tabBarLabel:"حسابي",tabBarIcon:({color})=><TextIcon symbol="♡" color={color}/>}}/>
+    <Tabs.Screen name="categories" options={{href:null}}/><Tabs.Screen name="cart" options={{href:null}}/>
+  </Tabs>;
 }
+import { Text } from "react-native";
+function TextIcon({symbol,color}:{symbol:string;color:string}) { return <Text style={{fontSize:18,color}}>{symbol}</Text>; }
