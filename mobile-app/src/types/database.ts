@@ -28,6 +28,7 @@ export type RoutineStep = {
   sort_order: number; created_at: string;
 };
 export type DailyPrompt = { id: string; prompt_ar: string; prompt_fr: string; prompt_en: string; prompt_date: string | null; is_active: boolean; created_at: string };
+export type EditorialPost = { id: string; title: string; caption: string; media_type: "image" | "video"; storage_path: string; media_url: string; status: "draft" | "scheduled" | "published" | "archived"; publish_at: string | null; published_at: string | null; sort_order: number; created_by: string | null; created_at: string; updated_at: string };
 export type AdminProfile = { user_id: string; role: "admin" | "manager"; created_at: string };
 export type Challenge = {
   id: string; slug: string; title_ar: string; title_fr: string; title_en: string;
@@ -47,6 +48,7 @@ export type Database = {
       products: Table<Product>;
       categories: Table<Category>;
       beauty_articles: Table<BeautyArticle>;
+      editorial_posts: Table<EditorialPost>;
       routines: Table<Routine>;
       routine_steps: Table<RoutineStep>;
       daily_prompts: Table<DailyPrompt>;
