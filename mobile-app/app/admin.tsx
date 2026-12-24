@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { supabase } from "../src/lib/supabase";
+import { useRouter } from "expo-router";
 
 type Mode="prompt"|"article"|"challenge";
 export default function AdminScreen(){
+ const router=useRouter();
  const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [userId,setUserId]=useState<string|null>(null);
  const [checking,setChecking]=useState(true);const [busy,setBusy]=useState(false);const [mode,setMode]=useState<Mode>("prompt");
  const [title,setTitle]=useState("");const [excerpt,setExcerpt]=useState("");const [body,setBody]=useState("");const [duration,setDuration]=useState("7");
@@ -21,6 +23,7 @@ export default function AdminScreen(){
  if(checking)return <View style={s.center}><ActivityIndicator color="#A87991"/></View>;
  if(!userId)return <View style={s.page}><Text style={s.kicker}>MISS VELVORIA</Text><Text style={s.heading}>دخول الإدارة</Text><Text style={s.help}>هذه المساحة محمية. يلزم حساب مسجل في Supabase ومضاف إلى قائمة admin_profiles.</Text><TextInput value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="البريد الإلكتروني" style={s.input}/><TextInput value={password} onChangeText={setPassword} secureTextEntry placeholder="كلمة المرور" style={s.input}/><Pressable style={s.primary} onPress={login} disabled={busy}><Text style={s.primaryText}>{busy?"جارٍ الدخول…":"دخول آمن"}</Text></Pressable></View>;
  return <ScrollView style={s.page} contentContainerStyle={s.content}><Text style={s.kicker}>PRIVATE CONTENT STUDIO</Text><Text style={s.heading}>استوديو المحتوى</Text><Text style={s.help}>أي محتوى تنشرينه هنا يظهر داخل التطبيق بعد نجاح الحفظ في قاعدة البيانات.</Text>
+  <Pressable style={[s.primary,{backgroundColor:"#E9F2EA",marginBottom:14}]} onPress={()=>router.push("/media-studio" as never)}><Text style={[s.primaryText,{color:"#4E7059"}]}>🎞️ فتح استوديو الصور والفيديوهات والجدولة</Text></Pressable>
   <View style={s.tabs}>{([["prompt","سؤال اليوم"],["article","مقال جمال"],["challenge","تحدٍ جديد"]] as [Mode,string][]).map(([key,label])=><Pressable key={key} onPress={()=>setMode(key)} style={[s.tab,mode===key&&s.tabActive]}><Text style={s.tabText}>{label}</Text></Pressable>)}</View>
   {mode==="prompt"? <><Text style={s.label}>سؤال اليوم بالعربية</Text><TextInput value={prompt} onChangeText={setPrompt} multiline placeholder="مثال: ما الشيء الذي أسعدكِ اليوم؟" style={[s.input,s.multiline]}/></>:<>
    <Text style={s.label}>{mode==="article"?"عنوان المقال":"عنوان التحدي"}</Text><TextInput value={title} onChangeText={setTitle} placeholder="اكتبي عنوانًا واضحًا" style={s.input}/>
