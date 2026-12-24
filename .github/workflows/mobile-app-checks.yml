@@ -1,4 +1,5 @@
 name: Mobile app checks
+# Validates the mobile app branch before it is considered ready.
 
 on:
   push:
