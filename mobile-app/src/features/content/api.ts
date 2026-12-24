@@ -1,5 +1,5 @@
 import { supabase } from "../../lib/supabase";
-import type { BeautyArticle, DailyPrompt, Routine, RoutineStep } from "../../types/database";
+import type { BeautyArticle, Challenge, DailyPrompt, Routine, RoutineStep } from "../../types/database";
 
 export async function getPublishedBeautyArticles(): Promise<BeautyArticle[]> {
   const { data, error } = await supabase.from("beauty_articles")
@@ -31,4 +31,16 @@ export async function getTodayPrompt(): Promise<DailyPrompt | null> {
     .order("prompt_date", { ascending: false }).limit(1).maybeSingle();
   if (error) throw error;
   return data as DailyPrompt | null;
+}
+
+
+export async function getPublishedChallenges(): Promise<Challenge[]> {
+  const now = new Date().toISOString();
+  const { data, error } = await supabase.from("challenges")
+    .select("*").eq("is_published", true)
+    .or(`starts_at.is.null,starts_at.lte.${now}`)
+    .or(`ends_at.is.null,ends_at.gte.${now}`)
+    .order("sort_order", { ascending: true });
+  if (error) throw error;
+  return (data ?? []) as Challenge[];
 }
