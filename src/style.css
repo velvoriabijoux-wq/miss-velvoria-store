@@ -845,3 +845,21 @@ button{cursor:pointer}
 .order-success .thank-you-copy{max-width:490px;margin:0 auto 13px;color:#514449;font-size:14px;line-height:2.05}
 .order-success .order-number{display:inline-block;margin:18px auto;padding:11px 18px;border-top:1px solid #c9a86a;border-bottom:1px solid #c9a86a;color:#4a0e18;letter-spacing:.04em}
 .order-success .thank-you-signature{margin:12px auto 25px;color:#8c7049;font-family:Georgia,serif;font-size:15px;line-height:1.9}
+
+
+.order-confirmation-page{min-height:100svh;display:grid;place-items:center;padding:34px 18px;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,106,.16),transparent 48%),#f5ead8}
+.order-confirmation-card{position:relative;width:min(720px,100%);padding:clamp(34px,7vw,76px) clamp(22px,7vw,68px);text-align:center;background:linear-gradient(145deg,#fffdf9 0%,#f8f0e5 100%);border:1px solid #c9a86a;box-shadow:0 20px 70px rgba(74,14,24,.10)}
+.order-confirmation-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,168,106,.45);pointer-events:none}
+.order-confirmation-brand{position:relative;margin:0;color:#4a0e18;font:500 clamp(28px,6vw,43px)/1.2 'Playfair Display',Georgia,serif;letter-spacing:.12em;direction:ltr}
+.order-confirmation-subbrand{position:relative;margin:9px 0 0;color:#9b7b49;font-size:10px;letter-spacing:.24em;direction:ltr}
+.order-confirmation-ornament{display:block;margin:30px auto 18px;color:#c9a86a;font:42px/1 Georgia,serif}
+.order-confirmation-kicker{margin:0 0 13px;color:#9b7b49;font-size:12px;letter-spacing:.18em}
+.order-confirmation-card h1{margin:0 auto 22px;color:#4a0e18;font:400 clamp(29px,6vw,43px)/1.55 'Playfair Display',Georgia,serif}
+.order-confirmation-lead{margin:0 auto 16px;color:#4a0e18;font-size:16px;font-weight:600;line-height:2}
+.order-confirmation-copy{max-width:510px;margin:0 auto 13px;color:#514449;font-size:14px;line-height:2.15}
+.order-confirmation-rule{width:min(180px,45%);height:1px;margin:28px auto;background:#c9a86a}
+.order-confirmation-signature{margin:0 auto 28px;color:#8c7049;font-family:Georgia,serif;font-size:15px;line-height:2}
+.order-confirmation-signature strong{letter-spacing:.14em;direction:ltr}
+.order-confirmation-home{position:relative;min-width:210px;padding:15px 28px;border:1px solid #c9a86a;background:#4a0e18;color:#fffaf2;font:600 12px inherit;letter-spacing:.08em;cursor:pointer}
+.order-confirmation-home:focus-visible{outline:2px solid #4a0e18;outline-offset:4px}
+@media(max-width:480px){.order-confirmation-page{padding:16px 12px}.order-confirmation-card{padding:38px 22px}.order-confirmation-copy{font-size:13px}}
