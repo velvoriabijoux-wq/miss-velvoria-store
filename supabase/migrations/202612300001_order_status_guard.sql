@@ -39,6 +39,7 @@ begin
          set stock_quantity = stock_quantity - v_item.quantity,
              updated_at = pg_catalog.now()
        where id = v_item.product_id
+         and is_active = true
          and stock_quantity >= v_item.quantity;
       if not found then
         raise exception 'المخزون غير كافٍ لتأكيد هذا الطلب. لم يتم تأكيد الطلب ولم يتغير المخزون.';
