@@ -1,7 +1,7 @@
 import { Tabs } from "expo-router";
 import { Text, type ColorValue } from "react-native";
 const ink="#713B55";
-export default function TabsLayout(){return <Tabs screenOptions={{headerShown:false,tabBarActiveTintColor:ink,tabBarInactiveTintColor:"#B49AA7",tabBarStyle:{backgroundColor:"#FFF9F7",borderTopColor:"#F0E1E7",height:66,paddingTop:7,paddingBottom:7},tabBarLabelStyle:{fontSize:10,fontWeight:"600"}}}>
+export default function TabsLayout(){return <Tabs screenOptions={{headerShown:false,tabBarActiveTintColor:ink,tabBarInactiveTintColor:"#B49AA7",tabBarStyle:{backgroundColor:"#FFFAF9",borderTopColor:"#F0E1E7",borderTopWidth:1,height:68,paddingTop:8,paddingBottom:8,elevation:8,shadowColor:"#6C4055",shadowOpacity:0.05,shadowRadius:10,shadowOffset:{width:0,height:-3}},tabBarLabelStyle:{fontSize:10,fontWeight:"700"}}}>
 <Tabs.Screen name="index" options={{title:"عالمي",tabBarLabel:"عالمي",tabBarIcon:({color})=><TextIcon symbol="♡" color={color}/>}}/>
 <Tabs.Screen name="feed" options={{title:"المجلة",tabBarLabel:"المجلة",tabBarIcon:({color})=><TextIcon symbol="✿" color={color}/>}}/>
 <Tabs.Screen name="beauty" options={{title:"الجمال",tabBarLabel:"الجمال",tabBarIcon:({color})=><TextIcon symbol="🪞" color={color}/>}}/>
