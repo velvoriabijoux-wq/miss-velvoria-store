@@ -67,12 +67,12 @@ export default function MagazineScreen() {
 
 const s = StyleSheet.create({
   page: { flex: 1, backgroundColor: "#FFF9F7" },
-  content: { padding: 17, paddingTop: 45, paddingBottom: 35 },
+  content: { padding: 18, paddingTop: 30, paddingBottom: 40 },
   kicker: { fontSize: 9, letterSpacing: 2, color: "#B78A9C", textAlign: "center" },
   title: { fontSize: 25, color: "#713B55", fontWeight: "700", textAlign: "center", marginTop: 9 },
   lead: { fontSize: 12, lineHeight: 21, color: "#806B76", textAlign: "center", marginTop: 8, marginBottom: 18 },
   empty: { fontSize: 13, color: "#806B76", textAlign: "center", lineHeight: 24, marginTop: 45, padding: 20 },
-  card: { backgroundColor: "#FFFFFF", borderRadius: 21, padding: 10, marginBottom: 16, borderWidth: 1, borderColor: "#F1E6EB" },
+  card: { backgroundColor: "#FFFFFF", borderRadius: 23, padding: 11, marginBottom: 17, borderWidth: 1, borderColor: "#F0E1E7", shadowColor: "#6C4055", shadowOpacity: 0.045, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 1 },
   media: { width: "100%", height: 230, borderRadius: 15, backgroundColor: "#F1EAF8" },
   postTitle: { fontSize: 16, color: "#563344", fontWeight: "700", marginTop: 12, textAlign: "right" },
   caption: { fontSize: 12, lineHeight: 22, color: "#806B76", marginTop: 7, textAlign: "right" },
