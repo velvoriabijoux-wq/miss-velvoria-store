@@ -1,19 +1,8 @@
 import { useState } from "react";
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 const prayers = ["الفجر", "الظهر", "العصر", "المغرب", "العشاء"];
 const dhikr = ["سبحان الله", "الحمد لله", "الله أكبر", "أستغفر الله"];
-const OFFICIAL_MUSHAF = "https://mushaf.marw.dz/panel/landing";
-const OFFICIAL_MAQRAA = "https://maqraa.dz/";
-
-async function openOfficialPage(url: string) {
-  try {
-    await Linking.openURL(url);
-  } catch {
-    Alert.alert("تعذّر فتح الرابط", "تحققي من اتصال الإنترنت وحاولي مرة أخرى.");
-  }
-}
-
 export default function SoulScreen() {
   const [done, setDone] = useState<string[]>([]);
   const [count, setCount] = useState(0);
@@ -39,20 +28,9 @@ export default function SoulScreen() {
       <Text style={s.section}>القرآن الكريم 📖</Text>
       <View style={s.quranCard}>
         <View style={s.quranIcon}><Text style={{ fontSize: 30 }}>📖</Text></View>
-        <Text style={s.quranTitle}>مصحف الجزائر الإلكتروني</Text>
-        <Text style={s.quranText}>افتحي المصحف الرقمي الرسمي المعتمد من وزارة الشؤون الدينية والأوقاف الجزائرية. يوفّر المصاحف برواية ورش عن نافع من طريق الأزرق، مع البحث والتفسير والتلاوات بحسب ما توفره المنصة.</Text>
-        <Pressable accessibilityRole="button" onPress={() => openOfficialPage(OFFICIAL_MUSHAF)} style={s.primaryButton}>
-          <Text style={s.primaryButtonText}>فتح المصحف الرسمي ↗</Text>
-        </Pressable>
-        <Text style={s.sourceNote}>المصدر: منصة مصحف الجزائر التابعة لوزارة الشؤون الدينية والأوقاف.</Text>
-      </View>
-
-      <View style={s.quranCard}>
-        <Text style={s.quranTitle}>تعلّم القرآن مع أهل الاختصاص</Text>
-        <Text style={s.quranText}>لمن ترغب في تعلّم التلاوة والحفظ والتجويد، هذا رابط المقرأة الجزائرية الإلكترونية. تحققي من شروط التسجيل والمواعيد داخل المنصة الرسمية.</Text>
-        <Pressable accessibilityRole="button" onPress={() => openOfficialPage(OFFICIAL_MAQRAA)} style={s.secondaryButton}>
-          <Text style={s.secondaryButtonText}>زيارة المقرأة الجزائرية ↗</Text>
-        </Pressable>
+        <Text style={s.quranTitle}>مصحف كامل بتقليب الصفحات</Text>
+        <Text style={s.quranText}>نعمل على إدراج مصحف كامل من مصدر موثوق، مع تصفح الصفحات داخل التطبيق. لن نستخدم صورًا تمثيلية أو صفحات ناقصة، ولن نعرض نصًا قرآنيًا قبل التحقق من مطابقته للمصحف المعتمد.</Text>
+        <Text style={s.sourceNote}>لن يُفعّل هذا القسم حتى نتحقق من المصدر وطريقة عرضه وحقوق استخدام الملفات.</Text>
       </View>
 
       <View style={s.notice}>
