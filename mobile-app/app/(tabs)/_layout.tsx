@@ -8,6 +8,6 @@ export default function TabsLayout(){return <Tabs screenOptions={{headerShown:fa
 <Tabs.Screen name="routine" options={{title:"روتيني",tabBarLabel:"روتيني",tabBarIcon:({color})=><TextIcon symbol="🎀" color={color}/>}}/>
 <Tabs.Screen name="shop" options={{title:"البوتيك",tabBarLabel:"البوتيك",tabBarIcon:({color})=><TextIcon symbol="♢" color={color}/>}}/>
 <Tabs.Screen name="account" options={{title:"ملفي",tabBarLabel:"ملفي",tabBarIcon:({color})=><TextIcon symbol="🦢" color={color}/>}}/>
-<Tabs.Screen name="categories" options={{href:null}}/><Tabs.Screen name="cart" options={{href:null}}/><Tabs.Screen name="journal" options={{href:null}}/><Tabs.Screen name="challenges" options={{href:null}}/><Tabs.Screen name="media-studio" options={{href:null}}/>
+<Tabs.Screen name="style-game" options={{href:null}}/><Tabs.Screen name="categories" options={{href:null}}/><Tabs.Screen name="cart" options={{href:null}}/><Tabs.Screen name="journal" options={{href:null}}/><Tabs.Screen name="challenges" options={{href:null}}/><Tabs.Screen name="media-studio" options={{href:null}}/>
 </Tabs>}
 function TextIcon({symbol,color}:{symbol:string;color:ColorValue|null}){return <Text style={{fontSize:18,color}}>{symbol}</Text>}
